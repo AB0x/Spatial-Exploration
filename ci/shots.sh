@@ -14,6 +14,11 @@ for s in DISTANCE ALTITUDE TEMPERATURE METAL WIRE MATERIAL MAP DRAW; do
   shot "${s}_0" $s 0 true 7; shot "${s}_1" $s 1 true 7; shot "${s}_2" $s 2 true 4; done
 shot captures CAPTURES 0 true 4; shot viewer CAPTURES 1 true 5; shot sensors SENSORS 0 true 5; shot sensor SENSORS 1 true 6; shot report REPORT 0 false 5
 for s in HOME DISTANCE ALTITUDE TEMPERATURE METAL WIRE MATERIAL MAP DRAW SENSORS; do shot "real_$s" $s 0 false 6; done
+# Paths that need more than opening a screen: satellites, microphone, weather service
+adb emu geo fix 46.7 24.7 620 >/dev/null; shot gps0 ALTITUDE 0 false 4; adb shell input tap 957 1478; for k in 1 2 3 4 5 6; do adb emu geo fix 46.7 24.7 620 >/dev/null; sleep 2; done; adb exec-out screencap -p > shots/gps.png
+adb shell input swipe 500 1900 500 500 300; sleep 2; adb exec-out screencap -p > shots/gps2.png
+shot listen0 MATERIAL 0 false 4; adb shell input tap 280 760; adb shell input tap 280 900; adb shell input tap 280 620; adb shell input tap 280 690; sleep 10; adb exec-out screencap -p > shots/listen.png
+curl -s "https://api.open-meteo.com/v1/forecast?latitude=24.7&longitude=46.7&current=pressure_msl,temperature_2m" > shots/weather.txt
 adb shell cmd uimode night no
 shot light_home HOME 0 true 6; shot light_METAL METAL 0 true 7; shot light_DRAW DRAW 0 true 6; shot light_ALTITUDE ALTITUDE 0 true 6; shot light_viewer CAPTURES 1 true 5
 adb logcat -d -b crash > shots/crash.txt; adb logcat -d | grep -E "AndroidRuntime|$A" | tail -150 > shots/log.txt

@@ -94,7 +94,7 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
         for ((k, v) in listOf(GL_TEXTURE_WRAP_S to GL_CLAMP_TO_EDGE, GL_TEXTURE_WRAP_T to GL_CLAMP_TO_EDGE, GL_TEXTURE_MIN_FILTER to GL_LINEAR, GL_TEXTURE_MAG_FILTER to GL_LINEAR)) glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, k, v)
         bg = program("attribute vec2 p; attribute vec2 t; varying vec2 u; void main(){ u=t; gl_Position=vec4(p,0.,1.); }",
             "#extension GL_OES_EGL_image_external : require\nprecision mediump float; uniform samplerExternalOES s; uniform float k; varying vec2 u; void main(){ vec3 c=texture2D(s,u).rgb; float g=dot(c,vec3(.3,.59,.11)); gl_FragColor=vec4(mix(vec3(g),c,.55)*k,1.); }")
-        dots = program("uniform mat4 m; uniform float r; uniform float lim; attribute vec3 p; varying float y; void main(){ gl_Position=m*vec4(p,1.); y=p.y; gl_PointSize=clamp(r/gl_Position.w,2.,lim); }",
+        dots = program("uniform mat4 m; uniform float r; uniform float lim; uniform float low; attribute vec3 p; varying float y; void main(){ gl_Position=m*vec4(p,1.); y=p.y; gl_PointSize=clamp(r/gl_Position.w,low,lim); }",
             "precision mediump float; uniform vec4 a; uniform vec4 b; uniform vec2 yr; varying float y; void main(){ vec2 q=gl_PointCoord*2.-1.; float d=dot(q,q); if(d>1.) discard; vec4 c=mix(a,b,clamp((y-yr.x)/(yr.y-yr.x),0.,1.)); gl_FragColor=vec4(c.rgb*(1.-.35*d),c.a); }")
         resized = true
     }
@@ -130,10 +130,10 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
         glDisableVertexAttribArray(p); glDisableVertexAttribArray(t); glDepthMask(true); glEnable(GL_DEPTH_TEST)
     }
 
-    private fun drawDots(b: FloatBuffer, n: Int, size: Float, lo: Int, hi: Int = lo, y0: Float = 0f, y1: Float = 1f) {
+    private fun drawDots(b: FloatBuffer, n: Int, size: Float, lo: Int, hi: Int = lo, y0: Float = 0f, y1: Float = 1f, least: Float = 3f) {
         if (n == 0) return
         glUseProgram(dots); glUniformMatrix4fv(glGetUniformLocation(dots, "m"), 1, false, vp, 0)
-        glUniform1f(glGetUniformLocation(dots, "r"), size * proj[5] * h / 2); glUniform1f(glGetUniformLocation(dots, "lim"), 160f)
+        glUniform1f(glGetUniformLocation(dots, "r"), size * proj[5] * h / 2); glUniform1f(glGetUniformLocation(dots, "lim"), 160f); glUniform1f(glGetUniformLocation(dots, "low"), least * w / 540f)
         fun col(n: String, c: Int) = glUniform4f(glGetUniformLocation(dots, n), (c shr 16 and 255) / 255f, (c shr 8 and 255) / 255f, (c and 255) / 255f, 1f)
         col("a", lo); col("b", hi); glUniform2f(glGetUniformLocation(dots, "yr"), y0, max(y1, y0 + .01f))
         val p = glGetAttribLocation(dots, "p"); b.position(0)
@@ -153,13 +153,13 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
         val y = reading.pose.y
         drawDots(cloudBuf, cloudN, .014f, 0x4DAEFF, 0xF7CB15, y - 1.5f, y + 1.2f)
         val (ks, m, l) = synchronized(lock) { Triple(strokes.toList(), marks.toList(), live?.toList()) }
-        for (k in ks) beads(k.pts, k.width * .3f).let { drawDots(floats(it), it.size / 3, k.width, k.color) }
-        l?.let { beads(it, penWidth * .3f).let { b -> drawDots(floats(b), b.size / 3, penWidth, penColor) } }
+        for (k in ks) beads(k.pts, k.width * .3f).let { drawDots(floats(it), it.size / 3, k.width, k.color, least = 5f) }
+        l?.let { beads(it, penWidth * .3f).let { b -> drawDots(floats(b), b.size / 3, penWidth, penColor, least = 5f) } }
         if (m.isNotEmpty()) {
             beads(m, .03f).let { drawDots(floats(it), it.size / 3, .006f, 0xF1EFE8) }
-            val a = FloatArray(m.size * 3) { val p = m[it / 3]; when (it % 3) { 0 -> p.x; 1 -> p.y; else -> p.z } }; drawDots(floats(a), m.size, .03f, 0xFF5C93)
+            val a = FloatArray(m.size * 3) { val p = m[it / 3]; when (it % 3) { 0 -> p.x; 1 -> p.y; else -> p.z } }; drawDots(floats(a), m.size, .03f, 0xFF5C93, least = 15f)
         }
-        if (mode == ArMode.DRAW) tip?.let { drawDots(floats(floatArrayOf(it.x, it.y, it.z)), 1, max(penWidth, .008f) * 1.4f, penColor) }
+        if (mode == ArMode.DRAW) tip?.let { drawDots(floats(floatArrayOf(it.x, it.y, it.z)), 1, max(penWidth, .008f) * 1.4f, penColor, least = 9f) }
     }
 
     // ---- measuring ----

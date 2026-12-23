@@ -21,13 +21,7 @@ reh() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --
 reh DISTANCE; pic re_dist
 reh MAP; for k in 1 2 3 4; do tap 250 865; sleep 2.6; done; pic re_map; tap 830 930; sleep 5; pic re_map_list; tap 500 220; sleep 4; pic re_map_open
 reh DRAW; adb shell input swipe 270 965 270 965 8000; sleep 1; pic re_draw; tap 620 625; adb shell input swipe 270 965 270 965 3000; sleep 1; pic re_draw2; tap 830 930; sleep 5; pic re_draw_list; tap 500 220; sleep 4; pic re_draw_open; tap 870 65; sleep 4; pic re_export
+for y in 433 501 569 636 704 771 839 906; do tap 679 $y; sleep 3; done; pic re_saved; adb shell ls -la "/sdcard/Download/Spatial?Exploration/" >> $O; mkdir -p shots/files; adb pull "/sdcard/Download/Spatial Exploration/." shots/files/ >> $O 2>&1
 adb logcat -d > full.txt; grep -E 'SpatialAR|AndroidRuntime' full.txt | head -60 > shots/ar_log.txt; grep -E ' (native|third_party[^ ]*) *:' full.txt | grep -vE 'MTCC|Estimator option|Considering|config_helpers|phenotype' | sed -E 's/^.{18}//; s/[IWE]0000 00:00:[0-9.]+ +[0-9]+ //' | awk '{k=$0; gsub(/[0-9.]+/,"#",k); if (c[k]++<3) print} END{for (k in c) if (c[k]>20) print "COUNT", c[k], k}' | cut -c1-260 | head -600 > shots/ar_native.txt; grep -hE 'cpu|processor' /proc/cpuinfo | sort | uniq -c | tail -3 >> $O
 adb shell pidof $A >> $O || echo "app died" >> $O
-if [ -f hello.apk ]; then
-  H=com.google.ar.core.examples.kotlin.helloar
-  adb shell am force-stop $A; adb logcat -c; adb install -r hello.apk >> $O 2>&1; adb shell pm grant $H android.permission.CAMERA
-  adb shell monkey -p $H -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
-  for k in 1 2 3; do move Track_horizontal_plane; sleep 9; pic control$k; done
-  adb logcat -d | grep -E ' (native|third_party[^ ]*) *:' | grep -vE 'MTCC|Estimator option|Considering|config_helpers|phenotype' | cut -c1-260 | tail -80 > shots/ar_control.txt
-fi
 exit 0
