@@ -1,7 +1,8 @@
 #!/bin/bash
 # Real motion tracking in the emulator's virtual room. Informational: emulator hiccups do not block a release.
-A=com.ab0x.spatial; V=1.47.0; O=shots/ar.txt; : > $O
-curl -fsSL -o ar.apk https://github.com/google-ar/arcore-android-sdk/releases/download/v$V/Google_Play_Services_for_AR_${V}_x86_for_emulator.apk || { echo "no AR add-on" >> $O; exit 0; }
+A=com.ab0x.spatial; O=shots/ar.txt; : > $O
+U=$(gh api "repos/google-ar/arcore-android-sdk/releases?per_page=30" --jq '[.[].assets[]|select(.name|test("emulator"))|.browser_download_url][0]' 2>>$O); echo "add-on: $U" >> $O
+curl -fsSL -o ar.apk "$U" 2>>$O || { echo "no AR add-on" >> $O; exit 0; }
 adb install -r ar.apk >> $O 2>&1
 M=$ANDROID_HOME/emulator/resources/macros; ls $M >> $O 2>&1
 adb logcat -c

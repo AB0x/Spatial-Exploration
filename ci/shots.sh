@@ -3,6 +3,7 @@
 mkdir -p shots; A=com.ab0x.spatial
 adb install -r app-release.apk
 for p in CAMERA RECORD_AUDIO ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION; do adb shell pm grant $A android.permission.$p; done
+adb shell settings put global hide_error_dialogs 1
 adb logcat -c
 shot() { # name screen tab demo wait
   adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --es screen "$2" --ei tab "$3" --ez demo "$4" >/dev/null; sleep "$5"

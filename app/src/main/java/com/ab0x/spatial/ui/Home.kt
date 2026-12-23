@@ -108,7 +108,7 @@ private fun SiteMarker(rot: Stream, mag: Stream, baro: Stream, light: Stream) {
         }
         Column(Modifier.weight(1f).padding(start = 18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             @Composable fun one(n: String, v: String, u: String) = Column { Txt(n, T.tick, ink.dim); Reading(v, u, T.mid) }
-            one("Heading, magnetic", if (live) head.f(0) else "–", "°"); one("Tilt from level", tilt.f(1), "°")
+            one("Heading, magnetic", if (live) (head.roundToInt() % 360).toString() else "–", "°"); one("Tilt from level", tilt.f(1), "°")
             one("Pressure", baro.mean(0, 25).f(2), "hPa"); one("Light", light.last().f(0), "lx")
         }
     }
