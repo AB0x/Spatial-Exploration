@@ -19,6 +19,13 @@ go DISTANCE; sleep 6; for k in 1 2 3; do move Track_horizontal_plane; sleep 9; p
 go MAP; move Track_horizontal_plane; sleep 5; tap 740 865; sleep 9; pic map1; tap 740 865; tap 250 865; sleep 1; move Track_vertical_plane; sleep 5; tap 250 865; sleep 5; tap 250 865; sleep 2; pic map2; tap 830 930; sleep 5; pic map_saved
 tap 500 160; sleep 4; pic map_open
 go DRAW; move Track_horizontal_plane; sleep 4; adb shell input swipe $((W/2)) $((H*848/1000)) $((W/2)) $((H*848/1000)) 7000; sleep 1; pic draw1; tap 830 930; sleep 4; pic draw_saved
-adb logcat -d > full.txt; grep -E 'SpatialAR|AndroidRuntime' full.txt | head -60 > shots/ar_log.txt; grep -E ' (native|third_party[^ ]*) *:' full.txt | sed -E 's/^.{18}//; s/[IWE]0000 00:00:[0-9.]+ +[0-9]+ //' | awk '{k=$0; gsub(/[0-9.]+/,"#",k); if (c[k]++<3) print} END{for (k in c) if (c[k]>20) print "COUNT", c[k], k}' | cut -c1-260 | head -600 > shots/ar_native.txt; grep -hE 'cpu|processor' /proc/cpuinfo | sort | uniq -c | tail -3 >> $O
+adb logcat -d > full.txt; grep -E 'SpatialAR|AndroidRuntime' full.txt | head -60 > shots/ar_log.txt; grep -E ' (native|third_party[^ ]*) *:' full.txt | grep -vE 'MTCC|Estimator option|Considering|config_helpers|phenotype' | sed -E 's/^.{18}//; s/[IWE]0000 00:00:[0-9.]+ +[0-9]+ //' | awk '{k=$0; gsub(/[0-9.]+/,"#",k); if (c[k]++<3) print} END{for (k in c) if (c[k]>20) print "COUNT", c[k], k}' | cut -c1-260 | head -600 > shots/ar_native.txt; grep -hE 'cpu|processor' /proc/cpuinfo | sort | uniq -c | tail -3 >> $O
 adb shell pidof $A >> $O || echo "app died" >> $O
+if [ -f hello.apk ]; then
+  H=$(aapt2 dump packagename hello.apk 2>/dev/null || ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1 | xargs -I{} {} dump packagename hello.apk); echo "control: $H" >> $O
+  adb shell am force-stop $A; adb logcat -c; adb install -r hello.apk >> $O 2>&1; adb shell pm grant $H android.permission.CAMERA
+  adb shell monkey -p $H -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
+  for k in 1 2 3; do move Track_horizontal_plane; sleep 9; pic control$k; done
+  adb logcat -d | grep -E ' (native|third_party[^ ]*) *:' | grep -vE 'MTCC|Estimator option|Considering|config_helpers|phenotype' | cut -c1-260 | tail -80 > shots/ar_control.txt
+fi
 exit 0
