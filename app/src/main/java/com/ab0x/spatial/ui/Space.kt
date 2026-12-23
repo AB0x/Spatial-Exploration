@@ -33,7 +33,7 @@ import com.ab0x.spatial.Keys
 import com.ab0x.spatial.core.*
 import com.ab0x.spatial.device.*
 import com.google.ar.core.ArCoreApk
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.*
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.*
@@ -83,8 +83,8 @@ fun DistanceScreen(prefs: Prefs, start: Int, back: () -> Unit) {
     val paint = Paint.PINK; var tab by remember { mutableIntStateOf(start) }; val e = remember { ArEngine(ArMode.RANGE, prefs) }
     var hold by remember { mutableStateOf<RangeSource?>(null) }; val log = remember { mutableStateListOf<Double>() }; var ask by remember { mutableStateOf(false) }; var view by remember { mutableStateOf(true) }
     ToolFrame("Distance", paint, back, listOf("Measure", "Live data", "How it works"), tab, { tab = it }, scroll = false) {
-        if (tab == 2) { Column(Modifier.verticalScroll(rememberScrollState())) { Lesson(Lessons.distance, paint); Spacer(Modifier.height(32.dp)) }; return@ToolFrame }
-        ArStage(e, Modifier.fillMaxWidth().padding(top = 0.dp).then(if (tab == 0) Modifier.weight(.8f) else Modifier.height(170.dp))) { Reticle(if (e.reading.best != null) PinkRaw else Paper) }
+        ArStage(e, Modifier.fillMaxWidth().padding(top = 0.dp).then(when (tab) { 0 -> Modifier.weight(.8f); 1 -> Modifier.height(170.dp); else -> Modifier.height(1.dp) })) { Reticle(if (e.reading.best != null) PinkRaw else Paper) }
+        if (tab == 2) { Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { Lesson(Lessons.distance, paint); Spacer(Modifier.height(32.dp)) }; return@ToolFrame }
         val r = e.reading; val b = hold ?: r.best
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { Pad(top = 14.dp) {
             if (tab == 0) {
@@ -127,9 +127,10 @@ private fun stamp(k: String) = "$k ${SimpleDateFormat("d MMM HH.mm", Locale.US).
 fun MapScreen(prefs: Prefs, start: Int, back: () -> Unit, saved: () -> Unit) {
     val c = LocalContext.current; val paint = Paint.PINK; var tab by remember { mutableIntStateOf(start) }; val e = remember { ArEngine(ArMode.MAP, prefs).apply { if (Demo.on) load(Samples.room()) } }
     var sweep by remember { mutableStateOf(false) }; var dim by remember { mutableStateOf(false) }; val t by rememberTick(200)
+    val scope = rememberCoroutineScope(); fun keep(k: String) { scope.launch { withContext(Dispatchers.IO) { Captures.save(c, stamp(k), e.scene()) }; saved() } }
     ToolFrame("Point map", paint, back, listOf("Measure", "Live data", "How it works"), tab, { tab = it }, scroll = false) {
-        if (tab == 2) { Column(Modifier.verticalScroll(rememberScrollState())) { Lesson(Lessons.map, paint); Spacer(Modifier.height(32.dp)) }; return@ToolFrame }
-        ArStage(e, Modifier.fillMaxWidth().then(if (tab == 0) Modifier.weight(1.5f) else Modifier.height(200.dp))) { if (!Demo.on) Reticle(if (e.reading.best != null) PinkRaw else Paper); e.reading.best?.let { Txt("${it.d.f(2)} m", T.mid, Paper, Modifier.align(Alignment.TopEnd).padding(14.dp)) } }
+        ArStage(e, Modifier.fillMaxWidth().then(when (tab) { 0 -> Modifier.weight(1.5f); 1 -> Modifier.height(200.dp); else -> Modifier.height(1.dp) })) { if (!Demo.on) Reticle(if (e.reading.best != null) PinkRaw else Paper); e.reading.best?.let { Txt("${it.d.f(2)} m", T.mid, Paper, Modifier.align(Alignment.TopEnd).padding(14.dp)) } }
+        if (tab == 2) { Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { Lesson(Lessons.map, paint); Spacer(Modifier.height(32.dp)) }; return@ToolFrame }
         val m = remember(e.version) { e.markList }; val n = if (t >= 0) e.cloudSize else 0
         if (tab == 0) Pad(Modifier.padding(bottom = 16.dp), top = 12.dp) {
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -137,7 +138,7 @@ fun MapScreen(prefs: Prefs, start: Int, back: () -> Unit, saved: () -> Unit) {
                 one("Last side", if (m.size > 1) (m[m.size - 1] - m[m.size - 2]).len.f(2) else "–", "m"); one("Area, ${m.size} points", if (m.size > 2) Shape.area(m).f(2) else "–", "m²"); one("Swept", if (n > 9999) "${(n / 1000.0).f(0)}k" else "$n", "dots")
             }
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn("Mark point", paint, Modifier.weight(1f), e.reading.best != null) { e.mark() }; Btn(if (sweep) "Stop sweep" else "Sweep", if (sweep) Paint.YELLOW else null, Modifier.weight(1f)) { sweep = !sweep; e.sweeping = sweep } }
-            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn("Undo", m = Modifier.weight(1f), on = m.isNotEmpty()) { e.undo() }; Btn(if (dim) "Camera" else "Dots only", m = Modifier.weight(1f)) { dim = !dim; e.dimCamera = if (dim) .1f else .72f }; Btn("Save", m = Modifier.weight(1f), on = m.isNotEmpty() || n > 0) { e.sweeping = false; Captures.save(c, stamp("Map"), e.scene()); saved() } }
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn("Undo", m = Modifier.weight(1f), on = m.isNotEmpty()) { e.undo() }; Btn(if (dim) "Camera" else "Dots only", m = Modifier.weight(1f)) { dim = !dim; e.dimCamera = if (dim) .1f else .72f }; Btn("Save", m = Modifier.weight(1f), on = m.isNotEmpty() || n > 0) { e.sweeping = false; keep("Map") } }
         } else Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { Pad { val r = e.reading; Params(listOf(Param("Range to target", r.best?.let { "${it.d.f(3)} ± ${it.sigma.f(3)} m" } ?: "–", r.best?.name), Param("Points marked", "${m.size}"), Param("Perimeter", if (m.size > 2) "${((m + m[0]).zipWithNext { a, b -> (b - a).len }.sum()).f(3)} m" else "–"), Param("Swept dots", "$n", "averaged into 2 cm cells, up to 150,000"), Param("Depth image", r.depthSize), Param("Depth confidence", "${(r.depthConf * 100).f(0)} %", "a sweep keeps readings above 45 %"), Param("Tracked features", "${r.features}"), Param("Flat surfaces", "${r.planes}"), Param("Camera frames", "${r.fps.f(0)} per second"), Param("Phone position", r.pose.let { "${it.x.f(2)}, ${it.y.f(2)}, ${it.z.f(2)} m" })) + m.mapIndexed { i, p -> Param("Point ${i + 1}", "${p.x.f(3)}, ${p.y.f(3)}, ${p.z.f(3)}", if (i > 0) "${(p - m[i - 1]).len.f(3)} m from the last" else null) }); Spacer(Modifier.height(28.dp)) } }
     }
 }
@@ -149,15 +150,16 @@ fun DrawScreen(prefs: Prefs, start: Int, back: () -> Unit, saved: () -> Unit) {
     fun press(on: Boolean) { down = on; e.pen = on }
     DisposableEffect(Unit) { Keys.hold = { press(it) }; onDispose { Keys.hold = null } }
     SideEffect { e.penColor = col.raw; e.penWidth = (wide / 1000).toFloat(); e.reach = if (ahead) .25f else 0f }
+    val scope = rememberCoroutineScope(); fun keep(k: String) { scope.launch { withContext(Dispatchers.IO) { Captures.save(c, stamp(k), e.scene()) }; saved() } }
     ToolFrame("Air drawing", paint, back, listOf("Draw", "Live data", "How it works"), tab, { tab = it }, scroll = false) {
-        if (tab == 2) { Column(Modifier.verticalScroll(rememberScrollState())) { Lesson(Lessons.draw, paint); Spacer(Modifier.height(32.dp)) }; return@ToolFrame }
-        ArStage(e, Modifier.fillMaxWidth().then(if (tab == 0) Modifier.weight(1f) else Modifier.height(200.dp))) {}
+        ArStage(e, Modifier.fillMaxWidth().then(when (tab) { 0 -> Modifier.weight(1f); 1 -> Modifier.height(200.dp); else -> Modifier.height(1.dp) })) {}
+        if (tab == 2) { Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { Lesson(Lessons.draw, paint); Spacer(Modifier.height(32.dp)) }; return@ToolFrame }
         val n = remember(e.version) { e.strokeCount }; val len = remember(e.version) { e.inkLength }
         if (tab == 0) Pad(Modifier.padding(bottom = 14.dp), top = 12.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) { Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(2.dp)) { Paint.entries.forEach { p -> Box(Modifier.size(42.dp).clip(CircleShape).clickable { col = p }.semantics { contentDescription = "${p.name.lowercase()} paint" }.padding(6.dp).then(if (p == col) Modifier.border(2.5.dp, ink.text, CircleShape) else Modifier).padding(5.dp).clip(CircleShape).background(Color(p.raw))) } }; Txt("${len.f(2)} m", T.mid) }
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Pick(listOf(4.0 to "4", 8.0 to "8", 16.0 to "16 mm"), wide, paint, Modifier.weight(1f)) { wide = it }; Pick(listOf(true to "25 cm ahead", false to "At phone"), ahead, paint, Modifier.weight(1.25f)) { ahead = it } }
             Box(Modifier.padding(top = 10.dp).fillMaxWidth().height(84.dp).clip(RoundedCornerShape(8.dp)).background(if (down) Color(col.raw) else ink.raised).pointerInput(Unit) { awaitEachGesture { awaitFirstDown(); press(true); waitForUpOrCancellation(); press(false) } }, Alignment.Center) { Txt(if (down) "Drawing" else "Hold to draw, or hold a volume key", T.strong, if (down) Color(0xFF14171A) else ink.text) }
-            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn("Undo", m = Modifier.weight(1f), on = n > 0) { e.undo() }; Btn("Clear", m = Modifier.weight(1f), on = n > 0) { e.clear() }; Btn("Save", paint, Modifier.weight(1f), n > 0) { Captures.save(c, stamp("Drawing"), e.scene()); saved() } }
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn("Undo", m = Modifier.weight(1f), on = n > 0) { e.undo() }; Btn("Clear", m = Modifier.weight(1f), on = n > 0) { e.clear() }; Btn("Save", paint, Modifier.weight(1f), n > 0) { keep("Drawing") } }
         } else Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { Pad { val r = e.reading; val (a, b) = remember(e.version) { e.scene().bounds() }; Params(listOf(Param("Tracking", r.why), Param("Phone position", r.pose.let { "${it.x.f(3)}, ${it.y.f(3)}, ${it.z.f(3)} m" }), Param("Tilt", "${r.tiltDeg.f(1)}°"), Param("Tracked features", "${r.features}", "more is steadier; under 50 will wander"), Param("Camera frames", "${r.fps.f(0)} per second"), Param("Strokes", "$n"), Param("Line drawn", "${len.f(3)} m"), Param("Size, wide × high × deep", "${(b.x - a.x).f(2)} × ${(b.y - a.y).f(2)} × ${(b.z - a.z).f(2)} m"), Param("Point spacing", "4 mm"))) } }
     }
 }

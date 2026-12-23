@@ -115,7 +115,8 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
                 cam.getViewMatrix(view, 0); cam.getProjectionMatrix(proj, 0, .02f, 60f); Matrix.multiplyMM(vp, 0, proj, 0, view, 0); drawScene()
             }
         } catch (e: SessionPausedException) { // the view outlives the session for a frame or two
-        } catch (e: CameraNotAvailableException) { reading = ArReading(why = "Another app is using the camera") }
+        } catch (e: CameraNotAvailableException) { reading = ArReading(why = "Another app is using the camera")
+        } catch (e: Exception) { reading = ArReading(why = "Tracking stopped: ${e.javaClass.simpleName}") }
     }
 
     private fun drawCamera() {

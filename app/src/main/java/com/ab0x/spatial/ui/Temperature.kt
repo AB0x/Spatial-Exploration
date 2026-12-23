@@ -22,25 +22,25 @@ import kotlin.math.*
 fun TemperatureScreen(prefs: Prefs, start: Int, back: () -> Unit) {
     val c = LocalContext.current; val paint = Paint.ORANGE
     var tab by remember { mutableIntStateOf(start) }
+    val t by rememberTick(400)
     val chips = remember(Demo.on) { if (Demo.on) listOf(null to "Barometer chip", null to "Motion chip") else Hub.chipThermometers(c).map { it to it.name } }
     val streams = chips.mapIndexed { i, (s, n) -> key(n, i) { n to rememberStream(s, if (i == 0) Demo.TEMP else Demo.TEMP2) } }
     val direct = rememberStream(Hub.manager(c).getDefaultSensor(Sensor.TYPE_AMBIENT_TEMPERATURE), -103)
-    val hasDirect = direct.sensor != null && !Demo.on
+    val now0 = if (t >= 0) direct.mean(0, 5) else Double.NaN; val hasDirect = !Demo.on && now0 in -60.0..90.0 && now0 != 0.0
     var batt by remember { mutableDoubleStateOf(Double.NaN) }; var power by remember { mutableDoubleStateOf(Double.NaN) }; var charging by remember { mutableStateOf(false) }
     val model = remember { ThermalModel() }; var refs by remember { mutableStateOf(prefs.heat) }; var trim by remember { mutableDoubleStateOf(prefs.num("tempTrim", 0.0)) }
     remember(refs) { model.calibrate(refs) }
     val hist = remember { ArrayList<DoubleArray>() }; var ask by remember { mutableStateOf(false) }
-    val t by rememberTick(400)
     LaunchedEffect(Unit) { while (true) {
         val i = c.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)); batt = if (Demo.on) 33.4 else (i?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0
         charging = (i?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
         val bm = c.getSystemService(BatteryManager::class.java); power = abs(bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) / 1e6 * (i?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) ?: 0) / 1000.0); delay(2000) } }
     val temps = if (t >= 0) streams.map { (n, s) -> n to s.mean(0, 8) } else emptyList()
-    val ok = temps.filter { !it.second.isNaN() }
+    val ok = temps.filter { it.second in -60.0..90.0 }
     val edge = ok.minOfOrNull { it.second } ?: batt; val core = max(ok.maxOfOrNull { it.second } ?: batt, if (batt.isNaN()) -99.0 else batt)
-    val est = if (hasDirect && direct.live) direct.mean(0, 5) + trim else model.air(edge, core) + trim
+    val est = if (hasDirect) now0 + trim else model.air(edge, core) + trim
     val now = rememberUpdatedState(doubleArrayOf(est, edge, core))
-    LaunchedEffect(Demo.on) { hist.clear(); delay(1200); while (true) { if (!now.value[0].isNaN()) { hist += now.value; if (hist.size > 600) hist.removeAt(0); prefs.put("lastAir", now.value[0]) }; delay(2000) } }
+    LaunchedEffect(Demo.on) { hist.clear(); delay(1200); while (true) { if (!now.value[0].isNaN()) { hist += now.value; if (hist.size > 600) hist.removeAt(0); if (!Demo.on) prefs.put("lastAir", now.value[0]) }; delay(2000) } }
     val slope = hist.takeLast(31).let { h -> if (h.size < 10) Double.NaN else (h.last()[1] - h.first()[1]) / ((h.size - 1) * 2 / 60.0) }
     val heading = hist.size.let { n -> if (n < 61) null else ThermalModel.settle(hist[n - 61][1], hist[n - 31][1], hist[n - 1][1]) }
     val settled = !slope.isNaN() && abs(slope) < .15
@@ -57,7 +57,7 @@ fun TemperatureScreen(prefs: Prefs, start: Int, back: () -> Unit) {
                     Txt("Leave the phone lying idle beside a real thermometer for ten minutes, then type what it says. One reading corrects the offset. A second, with the phone warmer or cooler, also teaches it how fast heat leaks out.", T.small, ink.dim, Modifier.padding(bottom = 10.dp))
                     Dial("Offset", trim, "°C", .1, 1, -20.0, 20.0) { trim = it; prefs.put("tempTrim", it) }
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Btn("Enter true temperature", paint, Modifier.weight(1f)) { ask = true }
+                        Btn("Enter true temperature", paint, Modifier.weight(1f), !Demo.on) { ask = true }
                         if (refs.isNotEmpty() || trim != 0.0) Btn("Reset", m = Modifier.weight(.5f)) { refs = emptyList(); prefs.heat = refs; trim = 0.0; prefs.put("tempTrim", 0.0) }
                     }
                     Txt(if (refs.isEmpty()) "Not calibrated yet." else "${refs.size} reference reading${if (refs.size > 1) "s" else ""} stored.", T.small, ink.dim, Modifier.padding(top = 10.dp))

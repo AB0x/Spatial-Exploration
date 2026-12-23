@@ -58,7 +58,7 @@ fun AltitudeScreen(prefs: Prefs, start: Int, back: () -> Unit) {
                         Txt("Within about ${err.f(0)} m. " + when { fused && fix?.msl == null -> "Satellite height, not converted to sea level on this Android version."; fused -> "Barometer steadied by GPS."; gps && fix == null -> "Waiting for satellites. Go near a window or outside."; else -> "Barometer only, using $qnhFrom." }, T.small, ink.dim, Modifier.padding(end = 8.dp))
                         Spacer(Modifier.height(22.dp)); Txt("Change since zero", T.small, ink.dim)
                         Reading((if (rel > .005) "+" else "") + rel.f(2), "m", T.big, paint.color)
-                        Txt("About ${(rel / 3.5).f(1)} floors", T.small, ink.dim)
+                        Txt(if (abs(rel) < 1.2) "Climb a stair to see it move" else "About ${(abs(rel) / 3.5).f(1)} floors", T.small, ink.dim)
                         Btn("Zero here", m = Modifier.padding(top = 12.dp)) { zero = baro.mean(0, 25) }
                     }
                     Staff(rel, Modifier.width(132.dp).height(316.dp))

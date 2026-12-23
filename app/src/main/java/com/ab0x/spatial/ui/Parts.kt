@@ -43,8 +43,8 @@ fun Float.f(d: Int = 1) = toDouble().f(d)
 /** A sprayed dash: the mark that says which family a thing belongs to. */
 @Composable fun PaintMark(c: Color, m: Modifier = Modifier) = Canvas(m) {
     drawRoundRect(c, cornerRadius = CornerRadius(size.minDimension * .35f))
-    val r = java.util.Random(3)
-    repeat(14) { val s = r.nextFloat(); drawCircle(c.copy(alpha = .55f), .6.dp.toPx() + s * 1.dp.toPx(), Offset(size.width * (r.nextFloat() * 1.9f - .45f), size.height * r.nextFloat())) }
+    val r = java.util.Random(3); val o = 3.5.dp.toPx()
+    repeat(14) { val s = r.nextFloat(); drawCircle(c.copy(alpha = .55f), .6.dp.toPx() + s * 1.dp.toPx(), Offset(r.nextFloat() * (size.width + 2 * o) - o, r.nextFloat() * (size.height + 2 * o) - o)) }
 }
 
 @Composable
@@ -55,7 +55,7 @@ fun ToolFrame(title: String, paint: Paint, onBack: () -> Unit, tabs: List<String
         Row(Modifier.fillMaxWidth().height(60.dp).padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             BackArrow(onBack)
             Txt(title, T.title, m = Modifier.weight(1f), lines = 1)
-            if (Demo.on) DemoTag()
+            if (Demo.on) { Spacer(Modifier.width(8.dp)); DemoTag() }
             action()
         }
         if (tabs.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
