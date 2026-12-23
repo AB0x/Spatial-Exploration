@@ -15,6 +15,6 @@ go DISTANCE; move Track_horizontal_plane; sleep 7; pic dist1; sleep 6; pic dist2
 go MAP; move Track_horizontal_plane; sleep 5; tap 740 865; sleep 9; pic map1; tap 740 865; tap 250 865; sleep 1; move Track_vertical_plane; sleep 5; tap 250 865; sleep 5; tap 250 865; sleep 2; pic map2; tap 830 930; sleep 5; pic map_saved
 tap 500 160; sleep 4; pic map_open
 go DRAW; move Track_horizontal_plane; sleep 4; adb shell input swipe $((W/2)) $((H*848/1000)) $((W/2)) $((H*848/1000)) 7000; sleep 1; pic draw1; tap 830 930; sleep 4; pic draw_saved
-adb logcat -d | grep -E "AndroidRuntime|FATAL|ARCore-|native.*(E|F) " | tail -120 > shots/ar_log.txt
+adb logcat -d > full.txt; P=$(adb shell pidof $A); grep -nE "SpatialAR" full.txt | head -40 > shots/ar_log.txt; N=$(grep -n 'start failed' full.txt | head -1 | cut -d: -f1); [ -n "$N" ] && sed -n "$((N>160?N-160:1)),$((N+45))p" full.txt > shots/ar_first.txt; grep -E 'virtualscene|EmulatedCamera|Camera3|CameraService' full.txt | tail -40 > shots/ar_cam.txt
 adb shell pidof $A >> $O || echo "app died" >> $O
 exit 0

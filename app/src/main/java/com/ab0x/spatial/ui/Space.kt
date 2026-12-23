@@ -54,7 +54,7 @@ private fun ArStage(e: ArEngine, m: Modifier, over: @Composable BoxScope.() -> U
                 ArCoreApk.Availability.SUPPORTED_APK_TOO_OLD, ArCoreApk.Availability.SUPPORTED_NOT_INSTALLED -> { install = true; issue = "Needs Google Play Services for AR, a free add-on that tracks the phone's movement." }
                 else -> issue = if (s.isTransient && tries < 20) "Checking this phone" else "Google's motion tracking does not support this phone, so distance, mapping and drawing cannot run here. The other tools still work."
             }
-        } catch (x: Exception) { issue = "The camera could not start: ${x.javaClass.simpleName}. Close other camera apps and try again." }
+        } catch (x: Exception) { android.util.Log.w("SpatialAR", "start failed", x); issue = "The camera could not start: ${x.javaClass.simpleName}. Close other camera apps and try again." }
     }
     if (!Demo.on) {
         LaunchedEffect(cam) { if (!cam) { if (tries++ == 0) ask.launch(Manifest.permission.CAMERA) } else if (act != null) { begin(act); while (issue == "Checking this phone") { delay(250); tries++; begin(act) } } }
