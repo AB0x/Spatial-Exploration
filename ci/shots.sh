@@ -16,6 +16,5 @@ shot captures CAPTURES 0 true 4; shot viewer CAPTURES 1 true 5; shot sensors SEN
 for s in HOME DISTANCE ALTITUDE TEMPERATURE METAL WIRE MATERIAL MAP DRAW SENSORS; do shot "real_$s" $s 0 false 6; done
 adb shell cmd uimode night no
 shot light_home HOME 0 true 6; shot light_METAL METAL 0 true 7; shot light_DRAW DRAW 0 true 6; shot light_ALTITUDE ALTITUDE 0 true 6; shot light_viewer CAPTURES 1 true 5
-adb shell cmd uimode night yes; bash ci/ar.sh
 adb logcat -d -b crash > shots/crash.txt; adb logcat -d | grep -E "AndroidRuntime|$A" | tail -150 > shots/log.txt
 if [ -s shots/deaths.txt ] || grep -q "$A" shots/crash.txt; then cat shots/crash.txt; exit 1; fi

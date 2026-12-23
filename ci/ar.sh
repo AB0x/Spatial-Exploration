@@ -1,13 +1,16 @@
 #!/bin/bash
 # Real motion tracking in the emulator's virtual room. Informational: emulator hiccups do not block a release.
-A=com.ab0x.spatial; O=shots/ar.txt; : > $O
+mkdir -p shots; A=com.ab0x.spatial; O=shots/ar.txt; : > $O
 U=$(gh api "repos/google-ar/arcore-android-sdk/releases?per_page=30" --jq '[.[].assets[]|select(.name|test("emulator"))|.browser_download_url][0]' 2>>$O); echo "add-on: $U" >> $O
 curl -fsSL -o ar.apk "$U" 2>>$O || { echo "no AR add-on" >> $O; exit 0; }
-adb install -r ar.apk >> $O 2>&1
+adb install -r app-release.apk >> $O 2>&1; adb install -r ar.apk >> $O 2>&1
+for p in CAMERA RECORD_AUDIO; do adb shell pm grant $A android.permission.$p; done
+adb shell settings put global hide_error_dialogs 1; adb shell cmd uimode night yes
+adb shell dumpsys media.camera | grep -E "Camera ID|Device [0-9]+ maps|Number of camera" | head >> $O
 M=$ANDROID_HOME/emulator/resources/macros; ls $M >> $O 2>&1
 adb logcat -c
 go() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --es screen $1 --ei tab ${2:-0} >/dev/null; sleep 9; }
-move() { adb emu automation play $M/$1 >> $O 2>&1; }
+move() { adb emu automation stop >/dev/null 2>&1; adb emu automation play $M/$1 >> $O 2>&1; }
 pic() { adb exec-out screencap -p > shots/ar_$1.png; }
 S=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${S%x*}; H=${S#*x}
 tap() { adb shell input tap $((W*$1/1000)) $((H*$2/1000)); }
