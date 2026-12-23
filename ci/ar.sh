@@ -15,14 +15,16 @@ move() { adb emu automation stop >/dev/null 2>&1; adb emu automation play $M/$1 
 pic() { adb exec-out screencap -p > shots/ar_$1.png; }
 W=540; H=1140
 tap() { adb shell input tap $((W*$1/1000)) $((H*$2/1000)); }
-go DISTANCE; sleep 6; for k in 1 2 3; do move Track_horizontal_plane; sleep 9; pic dist$k; done; tap 370 145; sleep 2; pic dist_data
-go MAP; move Track_horizontal_plane; sleep 5; tap 740 865; sleep 9; pic map1; tap 740 865; tap 250 865; sleep 1; move Track_vertical_plane; sleep 5; tap 250 865; sleep 5; tap 250 865; sleep 2; pic map2; tap 830 930; sleep 5; pic map_saved
-tap 500 160; sleep 4; pic map_open
-go DRAW; move Track_horizontal_plane; sleep 4; adb shell input swipe $((W/2)) $((H*848/1000)) $((W/2)) $((H*848/1000)) 7000; sleep 1; pic draw1; tap 830 930; sleep 4; pic draw_saved
+go DISTANCE; for k in 1 2; do move Track_horizontal_plane; sleep 9; done; pic dist
+# Rehearsal: a known path through the real marking, drawing, saving and rendering code
+reh() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --es screen $1 --ez rehearse true >/dev/null; sleep 9; }
+reh DISTANCE; pic re_dist
+reh MAP; for k in 1 2 3 4; do tap 250 865; sleep 2.6; done; pic re_map; tap 830 930; sleep 5; pic re_map_list; tap 500 220; sleep 4; pic re_map_open
+reh DRAW; adb shell input swipe 270 965 270 965 8000; sleep 1; pic re_draw; tap 620 625; adb shell input swipe 270 965 270 965 3000; sleep 1; pic re_draw2; tap 830 930; sleep 5; pic re_draw_list; tap 500 220; sleep 4; pic re_draw_open; tap 870 65; sleep 4; pic re_export
 adb logcat -d > full.txt; grep -E 'SpatialAR|AndroidRuntime' full.txt | head -60 > shots/ar_log.txt; grep -E ' (native|third_party[^ ]*) *:' full.txt | grep -vE 'MTCC|Estimator option|Considering|config_helpers|phenotype' | sed -E 's/^.{18}//; s/[IWE]0000 00:00:[0-9.]+ +[0-9]+ //' | awk '{k=$0; gsub(/[0-9.]+/,"#",k); if (c[k]++<3) print} END{for (k in c) if (c[k]>20) print "COUNT", c[k], k}' | cut -c1-260 | head -600 > shots/ar_native.txt; grep -hE 'cpu|processor' /proc/cpuinfo | sort | uniq -c | tail -3 >> $O
 adb shell pidof $A >> $O || echo "app died" >> $O
 if [ -f hello.apk ]; then
-  H=$(aapt2 dump packagename hello.apk 2>/dev/null || ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1 | xargs -I{} {} dump packagename hello.apk); echo "control: $H" >> $O
+  H=com.google.ar.core.examples.kotlin.helloar
   adb shell am force-stop $A; adb logcat -c; adb install -r hello.apk >> $O 2>&1; adb shell pm grant $H android.permission.CAMERA
   adb shell monkey -p $H -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
   for k in 1 2 3; do move Track_horizontal_plane; sleep 9; pic control$k; done

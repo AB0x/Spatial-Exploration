@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(b); enableEdgeToEdge()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         intent.getStringExtra("screen")?.let { s -> screen = Screen.entries.firstOrNull { it.name.equals(s, true) } ?: Screen.HOME }
-        tab = intent.getIntExtra("tab", 0); Demo.on = intent.getBooleanExtra("demo", false)
+        tab = intent.getIntExtra("tab", 0); Demo.on = intent.getBooleanExtra("demo", false); Demo.rehearse = intent.getBooleanExtra("rehearse", false)
         val prefs = Prefs(this)
         setContent {
             SpatialTheme {

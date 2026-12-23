@@ -84,7 +84,7 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
     private fun floats(a: FloatArray): FloatBuffer = ByteBuffer.allocateDirect(a.size * 4).order(ByteOrder.nativeOrder()).asFloatBuffer().put(a).also { it.position(0) }
     private fun program(v: String, f: String): Int {
         val p = glCreateProgram()
-        for ((t, src) in listOf(GL_VERTEX_SHADER to v, GL_FRAGMENT_SHADER to f)) { val s = glCreateShader(t); glShaderSource(s, src); glCompileShader(s); glAttachShader(p, s) }
+        for ((t, src) in listOf(GL_VERTEX_SHADER to v, GL_FRAGMENT_SHADER to f)) { val s = glCreateShader(t); glShaderSource(s, src); glCompileShader(s); val ok = IntArray(1); glGetShaderiv(s, GL_COMPILE_STATUS, ok, 0); if (ok[0] == 0) android.util.Log.w("SpatialAR", "shader: " + glGetShaderInfoLog(s)); glAttachShader(p, s) }
         glLinkProgram(p); return p
     }
 
@@ -171,6 +171,7 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
         val now = System.nanoTime()
         if (now - fpsAt > 1_000_000_000L) { fps = if (fpsAt == 0L) 0.0 else frameN * 1e9 / (now - fpsAt); fpsAt = now; frameN = 0 }
         if (cam.trackingState != TrackingState.TRACKING) {
+            if (Demo.rehearse) { rehearse(); return }
             finishStroke(); smooth.clear()
             reading = ArReading(why = when (cam.trackingFailureReason) {
                 TrackingFailureReason.INSUFFICIENT_LIGHT -> "Too dark to track. Add light"
@@ -186,8 +187,8 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
         if (mode != ArMode.DRAW) {
             runCatching { f.acquireRawDepthImage16Bits().use { d -> f.acquireRawDepthConfidenceImage().use { c ->
                 size = "${d.width} × ${d.height}"
-                val r = centre(d, c); if (r != null) { conf = r.second; spread = r.third; if (r.first in 0.1..12.0 && conf > .08) src += RangeSource("Depth", r.first, max(Ranging.depthSigma(r.first, conf), r.third)) }
-                if (sweeping && d.timestamp != lastDepth && abs(d.timestamp - f.timestamp) < 120_000_000) { lastDepth = d.timestamp; gather(d, c, cam) }
+                val pic = picture(d, c, cam); val r = pic.centre(); if (r != null) { conf = r.second; spread = r.third; if (r.first in 0.1..12.0 && conf > .08) src += RangeSource("Depth", r.first, max(Ranging.depthSigma(r.first, conf), r.third)) }
+                if (sweeping && d.timestamp != lastDepth && abs(d.timestamp - f.timestamp) < 120_000_000) { lastDepth = d.timestamp; val m = FloatArray(16); cam.pose.toMatrix(m, 0); synchronized(lock) { pic.gather(m, cloud) } }
             } } }
             f.hitTest(w / 2f, h / 2f).firstOrNull { val t = it.trackable; t is Plane && t.isPoseInPolygon(it.hitPose) }?.let { src += RangeSource("Surface", it.distance.toDouble(), Ranging.planeSigma(it.distance.toDouble())) }
             planes = s.getAllTrackables(Plane::class.java).count { it.trackingState == TrackingState.TRACKING && it.subsumedBy == null }
@@ -197,6 +198,13 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
             dpt = md.getFloat(ImageMetadata.LENS_FOCUS_DISTANCE).toDouble(); still = runCatching { md.getByte(ImageMetadata.LENS_STATE).toInt() == 0 }.getOrDefault(true)
             val k = dpt + focusTrim; if (still && k > .25) src += RangeSource("Laser-aided focus", 1 / k, Ranging.focusSigma(1 / k))
         }
+        val feat = runCatching { f.acquirePointCloud().use { it.ids.remaining() } }.getOrDefault(0)
+        act(pose, src) { b -> val z = pose.zAxis
+            ArReading(true, "Tracking", b, src, conf, spread, dpt, still, feat, planes, size, fps, V3(pose.tx(), pose.ty(), pose.tz()), Math.toDegrees(asin(-z[1].toDouble().coerceIn(-1.0, 1.0)))) }
+    }
+
+    /** Everything that follows from knowing where the phone is and how far it sees: steady the range, place marks, extend the stroke. */
+    private fun act(pose: Pose, src: List<RangeSource>, tell: (RangeSource?) -> ArReading) {
         var best = Ranging.fuse(src)
         if (best != null) {
             smooth.addLast(best.d); if (smooth.size > 7) smooth.removeFirst()
@@ -206,39 +214,13 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
         } else smooth.clear()
         if (wantMark) { wantMark = false; best?.let { b -> val p = pose.transformPoint(floatArrayOf(0f, 0f, -b.d.toFloat())); synchronized(lock) { marks += V3(p[0], p[1], p[2]) }; version++ } }
         if (mode == ArMode.DRAW) stroke(pose)
-        val feat = runCatching { f.acquirePointCloud().use { it.ids.remaining() } }.getOrDefault(0)
-        val z = pose.zAxis
-        reading = ArReading(true, "Tracking", best, src, conf, spread, dpt, still, feat, planes, size, fps, V3(pose.tx(), pose.ty(), pose.tz()), Math.toDegrees(asin(-z[1].toDouble().coerceIn(-1.0, 1.0))))
+        reading = tell(best)
     }
 
-    /** Median depth, mean confidence and spread in the middle of the depth image. */
-    private fun centre(d: android.media.Image, c: android.media.Image): Triple<Double, Double, Double>? {
-        val db = d.planes[0].buffer.order(ByteOrder.LITTLE_ENDIAN); val cb = c.planes[0].buffer; val ds = d.planes[0].rowStride; val cs = c.planes[0].rowStride
-        val v = ArrayList<Double>(); var q = 0.0
-        for (y in d.height / 2 - 3..d.height / 2 + 3) for (x in d.width / 2 - 3..d.width / 2 + 3) {
-            val mm = db.getShort(y * ds + x * 2).toInt() and 0xFFFF; val k = (cb.get(y * cs + x).toInt() and 255) / 255.0
-            if (mm > 0) { v += mm / 1000.0; q += k }
-        }
-        if (v.size < 8) return null
-        val med = v.sorted()[v.size / 2]
-        return Triple(med, q / v.size, v.map { abs(it - med) }.sorted()[v.size / 2] * 1.5)
-    }
-
-    private fun gather(d: android.media.Image, c: android.media.Image, cam: Camera) {
-        val k = cam.textureIntrinsics; val dim = k.imageDimensions
-        val sx = d.width / dim[0].toFloat(); val sy = d.height / dim[1].toFloat()
-        val fx = k.focalLength[0] * sx; val fy = k.focalLength[1] * sy; val cx = k.principalPoint[0] * sx; val cy = k.principalPoint[1] * sy
-        val db = d.planes[0].buffer.order(ByteOrder.LITTLE_ENDIAN); val cb = c.planes[0].buffer; val ds = d.planes[0].rowStride; val cs = c.planes[0].rowStride
-        val m = FloatArray(16); cam.pose.toMatrix(m, 0)
-        val step = max(1, d.width / 80)
-        synchronized(lock) {
-            for (y in step / 2 until d.height step step) for (x in step / 2 until d.width step step) {
-                val q = (cb.get(y * cs + x).toInt() and 255) / 255f; if (q < .45f) continue
-                val z = (db.getShort(y * ds + x * 2).toInt() and 0xFFFF) / 1000f; if (z < .15f || z > 5f) continue
-                val a = (x - cx) / fx * z; val b = (cy - y) / fy * z; val e = -z
-                cloud.add(m[0] * a + m[4] * b + m[8] * e + m[12], m[1] * a + m[5] * b + m[9] * e + m[13], m[2] * a + m[6] * b + m[10] * e + m[14], q / (1 + z))
-            }
-        }
+    private fun picture(d: android.media.Image, c: android.media.Image, cam: Camera): DepthPicture {
+        val k = cam.textureIntrinsics; val dim = k.imageDimensions; val sx = d.width / dim[0].toFloat(); val sy = d.height / dim[1].toFloat()
+        return DepthPicture(d.width, d.height, d.planes[0].buffer.order(ByteOrder.LITTLE_ENDIAN), d.planes[0].rowStride, c.planes[0].buffer, c.planes[0].rowStride,
+            k.focalLength[0] * sx, k.focalLength[1] * sy, k.principalPoint[0] * sx, k.principalPoint[1] * sy)
     }
 
     private fun stroke(pose: Pose) {
@@ -250,6 +232,17 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
     }
 
     private fun finishStroke() = synchronized(lock) { live?.let { if (it.size > 2) { strokes += Stroke(penColor, penWidth, it.toList()); version++ } }; live = null }
+
+    /** Test aid: walks a known circle instead of tracking, so marking, drawing and rendering can be checked on an emulator. */
+    private val t0 = System.nanoTime()
+    private fun rehearse() {
+        val t = (System.nanoTime() - t0) / 1e9; val a = t * .5; val pose = Pose(floatArrayOf((.9 * sin(a)).toFloat(), (.25 * sin(2 * a)).toFloat(), (.9 * cos(a)).toFloat()), floatArrayOf(0f, sin(a / 2).toFloat(), 0f, cos(a / 2).toFloat()))
+        val src = listOf(RangeSource("Depth", 1.4, .04))
+        if (mode != ArMode.DRAW || pen) act(pose, src) { b -> ArReading(true, "Tracking", b, src, .8, .01, .7, true, 200, 1, "rehearsal", fps, V3(pose.tx(), pose.ty(), pose.tz()), 0.0) }
+        else { finishStroke(); reading = ArReading(true, "Tracking", null, src, fps = fps) }
+        Pose(floatArrayOf(.7f, 1.1f, 3f), floatArrayOf(-.17f, .11f, .02f, .98f)).inverse().toMatrix(view, 0); Matrix.perspectiveM(proj, 0, 55f, w / h.toFloat(), .02f, 60f)
+        Matrix.multiplyMM(vp, 0, proj, 0, view, 0); drawScene()
+    }
 
     /** Stand-in readings for demo mode. */
     fun demo(t: Double) {

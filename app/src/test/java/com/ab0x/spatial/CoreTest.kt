@@ -95,5 +95,20 @@ class CoreTest {
         System.getProperty("out")?.let { o -> val small = Scene(sc.strokes, sq); for (f in Format.entries) java.io.File(o, "t.${f.ext}").writeBytes(Export.bytes(small, f)) }
     }
 
-    @org.junit.Test fun all() { atmosphere(); altitudeFusion(); depth(); mains(); thermal(); tap(); geometry() }
+    /** A camera at (1, 2, 3) turned 90° left looks along -X. A wall 2 m ahead must land on x = -1, the right way up and round. */
+    fun depthPicture() {
+        val w = 160; val h = 90; val row = 336
+        val mm = java.nio.ByteBuffer.allocate(row * h).order(java.nio.ByteOrder.LITTLE_ENDIAN); val sure = java.nio.ByteBuffer.allocate(w * h)
+        for (y in 0 until h) for (x in 0 until w) { mm.putShort(y * row + x * 2, 2000); sure.put(y * w + x, if (x >= 80 && y < 45) 230.toByte() else 20) }
+        val d = DepthPicture(w, h, mm, row, sure, w, 130f, 130f, 80f, 45f)
+        near(2.0, d.centre()!!.first, 1e-6, "centre depth")
+        val c = VoxelCloud(); d.gather(floatArrayOf(0f, 0f, -1f, 0f, 0f, 1f, 0f, 0f, 1f, 0f, 0f, 0f, 1f, 2f, 3f, 1f), c); val p = c.toArray()
+        check(p.isNotEmpty())
+        // Only the upper right quarter was trusted: up is +Y, and right of a camera facing -X is -Z.
+        for (i in 0 until p.size / 3) { near(-1.0, p[3 * i].toDouble(), 1e-4, "wall"); check(p[3 * i + 1] >= 2f && p[3 * i + 2] <= 3f) { "flipped" } }
+        val s = Ranging.fuse(listOf(RangeSource("a", 2.0, .03), RangeSource("b", 2.02, .05), RangeSource("wild", 5.0, .2)))!!
+        check(s.d in 2.0..2.02 && s.sigma < .03 && "wild" !in s.name) { "fusion" }
+    }
+
+    @org.junit.Test fun all() { depthPicture(); atmosphere(); altitudeFusion(); depth(); mains(); thermal(); tap(); geometry() }
 }

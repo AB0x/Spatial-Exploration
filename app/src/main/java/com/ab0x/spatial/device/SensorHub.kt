@@ -73,6 +73,8 @@ object Hub {
 /** Invented readings, so every tool can be explored on a phone that lacks the sensor. Always labelled on screen. */
 object Demo {
     var on by mutableStateOf(false)
+    /** Set only by the automated test: see ArEngine.rehearse. */
+    @Volatile var rehearse = false
     private val r = Random(7)
     private fun n(s: Double) = (r.nextGaussian() * s).toFloat()
 
