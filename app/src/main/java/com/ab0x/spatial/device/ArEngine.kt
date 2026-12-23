@@ -78,7 +78,7 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
     private val ndc = floats(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f)); private val uv = floats(FloatArray(8))
     private val view = FloatArray(16); private val proj = FloatArray(16); private val vp = FloatArray(16)
     private var cloudBuf = floats(FloatArray(3)); private var cloudN = 0; private var cloudV = -1; private var cloudAt = 0L
-    private var lastDepth = 0L; private var times = LongArray(30); private var frameN = 0
+    private var lastDepth = 0L; private var lastFrame = 0L; private var frameN = 0; private var fpsAt = 0L; private var fps = 0.0
     private val smooth = ArrayDeque<Double>()
 
     private fun floats(a: FloatArray): FloatBuffer = ByteBuffer.allocateDirect(a.size * 4).order(ByteOrder.nativeOrder()).asFloatBuffer().put(a).also { it.position(0) }
@@ -166,8 +166,10 @@ class ArEngine(val mode: ArMode, private val prefs: Prefs) : GLSurfaceView.Rende
     private var tip: V3? = null
 
     private fun step(s: Session, f: Frame, cam: Camera) {
-        times[frameN++ % 30] = f.timestamp
-        val fps = if (frameN > 30) 29e9 / max(1L, times.max() - times.min()) else 0.0
+        // Count new camera images against the clock; the screen may redraw the same image several times.
+        if (f.timestamp != lastFrame) { lastFrame = f.timestamp; frameN++ }
+        val now = System.nanoTime()
+        if (now - fpsAt > 1_000_000_000L) { fps = if (fpsAt == 0L) 0.0 else frameN * 1e9 / (now - fpsAt); fpsAt = now; frameN = 0 }
         if (cam.trackingState != TrackingState.TRACKING) {
             finishStroke(); smooth.clear()
             reading = ArReading(why = when (cam.trackingFailureReason) {
