@@ -1,0 +1,600 @@
+  4986  5007 I native  : device_profile_database_helpers.cc:576] Found nothing for EA4Ynf
+  4986  5007 I native  : device_profile_database_helpers.cc:576] Found nothing for sdk_gphone_x86_64/generic_emulator
+  4986  5007 I native  : device_profile_database_helpers.cc:563] Considering PXYWXk
+  4986  5007 I native  : device_profile_database_helpers.cc:522] Device profile for google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys: PXYWXk
+  4900  4900 I third_party/arcore/ar/core/android/sdk/session_create.cc: Entering ArSession_createWithFeaturesAndTrace
+  4900  4900 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: SDK build name: 1.47
+  4900  4900 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: APK version code: 263130293
+  4900  4900 I third_party/arcore/ar/core/android/sdk/session_create.cc: Dynamite load ok.
+  4900  4900 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Attempting to load native library arcore_c from package com.google.ar.core
+  4900  4900 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Dynamite::LoadNativeRemoteLibrary handle=3346024263315545745
+  4900  4900 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore SDK: dynamite number_of_symbols_loaded=317
+  4900  4900 I native  : session_create_implementation.cc:273] Entering createImplementationWithFeaturesAndSettings. ARCore SDK version: [1.47.242590000].
+  4900  4900 I native  : session_create_implementation.cc:231] AugmentedRegion downsample mode from Phenotype: false
+  4900  5091 V third_party/redwood/infrastructure/jni_common/jni_helper.cc: JniHelper: attached thread (Called from line 371).
+  4986  5005 I native  : device_profile_database_helpers.cc:576] Found nothing for EA4Ynf
+  4986  5005 I native  : device_profile_database_helpers.cc:576] Found nothing for sdk_gphone_x86_64/generic_emulator
+  4986  5005 I native  : device_profile_database_helpers.cc:563] Considering PXYWXk
+  4986  5005 I native  : device_profile_database_helpers.cc:522] Device profile for google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys: PXYWXk
+  4986  5005 W native  : helpers.cc:4698] Defaulting to persistent calibration file.
+  4986  5005 W native  : helpers.cc:4675] Property calibration_cad is not defined.
+  4986  5005 E native  : device_provider.cc:3486] Could not identify device type from build fingerprint 'Must use __system_property_read_callback() to read'.
+  4900  4900 I native  : session_create_implementation_shared.cc:2612] min_apk_version_code is: 242590000, phenotype flag of enable_dual_camera_support is: false, phenotype flag of unified_data_source_status is: 1, is_dual_camera_supported based on device prof
+  4900  4900 I native  : session_create_implementation_shared.cc:2623] Settings.camera_stack_option is not specified
+  4900  4900 I native  : session_create_implementation_shared.cc:2696] Datasource will be created with camera_stack_option = kUnifiedMono
+  4900  4900 I native  : android_camera.cc:185] [Live DS] Camera start operation timeout set to 4000 ms.
+  4900  4900 I native  : android_camera.cc:2061] [Live DS] Initializing camera manager.
+  4900  4900 I native  : android_camera.cc:2098] [Live DS] Camera manager initialized successfully with 1 cameras.
+  4900  4900 W native  : device_profile_utils.cc:678] Camera specified in device profile is not available: "1"; removing from profile and extrinsics.
+  4900  4900 I native  : session_create_implementation_shared.cc:2709] ARCore Feature Additional Cameras and FOV enabled
+  4900  4900 I native  : android_camera.cc:837] [Live DS] [Camera=0; State=CLOSED] Reset cleanly got to CLOSED state.
+  4900  4900 I native  : session_create_implementation_shared.cc:2900] Persistent online recalibration is enabled by Phenotype.
+  4900  4900 I native  : online_calibration_manager.cc:96] OnlineCalibrationManager: Could not open /data/user/0/com.ab0x.spatial/cache/arcore-online-recalibration for reading.
+  4900  4900 I native  : session_create_implementation_shared.cc:1354] semantic_segmentation enabled
+  4900  4900 I native  : session_create_implementation_shared.cc:1509] ARCore feature image_single_close_after_native_handoff is: false
+  4900  4900 I native  : session_create_implementation_shared.cc:1665] ARCore feature image_prevent_callback_during_stop is: = false
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Accelerometer, type: 1
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope, type: 4
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor, type: 2
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Orientation sensor, type: 3
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Ambient Temperature sensor, type: 13
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Proximity sensor, type: 8
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Light sensor, type: 5
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Pressure sensor, type: 6
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Humidity sensor, type: 12
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope (uncalibrated), type: 16
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Game Rotation Vector Sensor, type: 15
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: GeoMag Rotation Vector Sensor, type: 20
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Gravity Sensor, type: 9
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Linear Acceleration Sensor, type: 10
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Rotation Vector Sensor, type: 11
+  4900  4900 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Orientation Sensor, type: 3
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Gyroscope of type 4 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:304] [Live DS] Using calibrated gyroscope:Goldfish 3-axis Gyroscope as the preferred gyroscope.
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Accelerometer of type 1 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:351] [Live DS] Using calibrated accelerometer:Goldfish 3-axis Accelerometer as the preferred accelerometer.
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor (uncalibrated) of type 14 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:378] [Live DS] Uncalibrated magnetometer available.
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor of type 2 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:386] [Live DS] Calibrated magnetometer available.
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Light sensor of type 5 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_LIGHT
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Pressure sensor of type 6 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PRESSURE
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Proximity sensor of type 8 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PROXIMITY
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Gravity Sensor of type 9 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GRAVITY
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Rotation Vector Sensor of type 11 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_ROTATION_VECTOR
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Game Rotation Vector Sensor of type 15 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GAME_ROTATION_VECTOR
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor GeoMag Rotation Vector Sensor of type 20 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GEOMAGNETIC_ROTATION_VECTOR
+  4900  4900 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_STEP_DETECTOR
+  4900  4900 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_HINGE_ANGLE
+  4900  4900 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Ambient Temperature sensor of type 13 as preferred sensor.
+  4900  4900 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_AMBIENT_TEMPERATURE
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Accelerometer, type: 1, handle: 0, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope, type: 4, handle: 1, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor, type: 2, handle: 2, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Orientation sensor, type: 3, handle: 3, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Ambient Temperature sensor, type: 13, handle: 4, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Proximity sensor, type: 8, handle: 5, isWakeUp: true
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Light sensor, type: 5, handle: 6, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Pressure sensor, type: 6, handle: 7, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Humidity sensor, type: 12, handle: 8, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14, handle: 9, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope (uncalibrated), type: 16, handle: 10, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Game Rotation Vector Sensor, type: 15, handle: 1600610674, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: GeoMag Rotation Vector Sensor, type: 20, handle: 1600611695, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Gravity Sensor, type: 9, handle: 1600615030, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Linear Acceleration Sensor, type: 10, handle: 1600940398, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Rotation Vector Sensor, type: 11, handle: 1601335158, isWakeUp: false
+  4900  4900 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Orientation Sensor, type: 3, handle: 1601794162, isWakeUp: false
+  4900  4900 I native  : sensor_ndk_wrapper.cc:311] [XR Sensors] RegisterForDeathNotification called
+  4900  4900 E native  : sensors_provider.cc:171] [Live DS] Dynamic sensor methods are not available, skipping update.
+  4900  4900 I native  : android_platform_checks.cc:206] IsZeroRotationLandscape = false
+  4900  4900 I native  : app_version_util.cc:51] Package name: com.google.ar.core App version: 1.58.263130293
+  4900  4900 I native  : logger.h:29] DataSourceMetrics: CamerasInit: 741ns
+  4900  4900 I native  : session_create_implementation_shared.cc:1796] CPU Image enable frame delay to compensate delay: true
+  4900  4900 I native  : config_helpers.cc:465] Legacy IMU sigma values are used
+  4900  4900 I native  : deep_io.cc:106] Load deepIO config: deepio_v5_pb.uncompressed
+  4900  4900 I native  : deep_io.cc:118] Load TFLite model: deepio_v5_tflite.uncompressed
+  4900  4900 I native  : session_create_implementation_shared.cc:1023] DeepIO release instantiated successfully.
+  4900  4900 I native  : inertial_estimator.cc:102] DeepIO model id: 5
+  4900  4900 W native  : motion_tracking_calibration_config.cc:513] Using default camera pinhole intrinsic covariance for camera stream id: {0;0}
+  4900  4900 I native  : feature_matcher_and_filter.cc:328] Enabled the robustification to large-sized and fast-moving objects on this mono-camera device.
+  4900  4900 I native  : visual_inertial_wls.cc:284] [M] Initializing VisualInertialWLS with viwls_config_.enable_loop_closure: true
+  4900  4900 I native  : visual_inertial_wls.cc:288] [M] Initializing VisualInertialWLS with viwls_config_.run_pgo_before_bundle_adjustment: false
+  4900  4900 I native  : pose_confidence_estimator.cc:231] Pose confidence model loaded successfully
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: buffering_policy: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: pixel_measurement_noise_sigma: 0.8
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: sbr_measurement_pixel_sigma_scale_factor: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: min_z_of_landmark_in_camera_frame: 1e-06
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_z_of_landmark_in_camera_frame: 1e+06
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_max_valid_tracking_velocity: 6
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_feature_filtering_verification_min_velocity: 0.5
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_min_ransac_inlier_ratio: 0.15
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_min_ransac_inlier_number: 20
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_max_accel_value_for_fault: 38
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_no_valid_translation_from_ransac_duration: inf
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_max_time_delta_between_feature_sets: 180ms
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: fault_detector_max_bad_vio_update_time: 1.5s
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: enable_static_poses_constraints: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: enable_stationary_detector: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: static_poses_uses_imu_only: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: zero_vel_uses_accel_and_gyro: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: stationary_accel_threshold: 0.5
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: stationary_gyro_threshold_dps: 2
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: stationary_gyro_strict_threshold_dps: 0.96
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: zero_velocity_noise_sigma: 0.06
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: low_parallax_degree_threshold: 0.5
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: camera_intrinsics_random_walk_variance: 0.001
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: bearing_variance: 1.11111e-05
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: map_p_camera_variance: 0.000625
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: map_q_camera_variance: 0.000109662
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: inverse_depth_variance: 0.000625
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: imu_decimation_frequency_hz: 110
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_num_slam_landmarks: 15
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_num_keyframes: 5
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_num_msckf_and_slam_constraints: 51
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_total_visual_constraints: 102
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: no_feature_wait_time_for_reset: 1.2s
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: camera_ids_to_exclude_from_initialization: 
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: pose_confidence_asset_path: pose_confidence_v0.tflite
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: ignore_speed_measurement_in_filter: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: minimum_number_of_frames_for_tracking_initialization: 5
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_consecutive_failed_inits_before_discarding_online_calibration: 7
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: discard_online_calibration_after_vio_fault: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_dropout_duration_for_tracking_initialization: 400ms
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: maximum_iterations_for_tracking_ba_initialization: 18
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: ba_initialization_min_track_length_per_landmark: 4
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: ba_initialization_reprojection_sane_threshold: 3
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: ba_initialization_strict_triangulation: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: ba_initialization_enable_parallax_check: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: ba_strict_initialization_min_keyframes: 7
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: ba_initialization_min_landmarks_at_max_keyframes: 50
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_allowable_velocity_change_after_ba_initialization: 1.5
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_initialization_velocity: 50
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_accel_value_for_initialization: 17
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: restrict_pose_displacement_in_initialization: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: restrict_pose_drift_in_initialization: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: share_state_between_sessions: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: share_state_between_sessions_after_stable: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: min_successful_tracking_frames_to_share_state: 10
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: sufficient_number_of_landmarks_for_initialization: 200
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_consecutive_delta_adf_position_vio: 0.2
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_consecutive_delta_adf_rotation_vio: 4
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_map_vs_vio_delta_adf_position_vio: 0.3
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_map_vs_vio_delta_adf_rotation_vio: 5
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: sbr_mahalanobis_distance_threshold_factor: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: mahalanobis_distance_upper_bound_approximation: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: use_simplified_noise_integration: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: use_block_monitor_for_online_calibration: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: initial_velocity_variance: 0.01
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: initial_roll_variance: 0.000685389
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: initial_pitch_variance: 0.000685389
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: gyro_noise_sigma: -1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: gyro_bias_sigma: -1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: accel_noise_sigma: -1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: accel_bias_sigma: -1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: latent_feature_update_mode: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: vio_thread_priority: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: stationary_state_detector_mode: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: enable_init_quality_gate: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: output_state_covariance: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: disable_expected_features_hints: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: enable_debug_logs: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: expected_feature_frame_rate: 2
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: enable_robust_initialization: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: initialization_solver_type: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: use_inverse_depth_prioritizing_policy_for_slam_landmarks: 0
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: max_sbr_failures_for_localization_reevaluation: 2
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: moving_platform_support_type: 1
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: vision_3dof_estimator_options.failure_duration_before_reporting_loss: -1s
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: vision_3dof_estimator_options.failure_duration_before_hard_reset: -1s
+  4900  4900 I native  : estimator_impl.cc:782] [EstimatorImpl] Estimator option: vision_3dof_estimator_options.failure_duration_before_startup_fallback: -1s
+  4900  4900 I native  : bundle_adjustment_initializer.cc:121] [SSBA Initialization] SSBA initialization uses imu preintegration error with shared bias term.
+  4900  4900 I native  : bundle_adjustment_initializer.cc:123] [SSBA Initialization] SSBA initialization uses Ceres and uses double as Scalar.
+  4900  4900 I native  : outlier_detector.h:31] [Travel] OutlierDetector initialized with: Dim=3, alpha=1e-12, threshold=58.9198
+  4900  4900 I native  : fused_pose_provider.cc:144] FusedPoseProvider config.max_alignment_transforms: 4 config.reset_world_if_no_vio: true config.reset_world_for_recovery_from_inertial_fallback: true
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1773] [MTCC] MotionTrackingContextConfig Settings:
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] DeviceType: ARCore
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio_estimator_options:
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-max_num_slam_landmarks: 15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-max_num_keyframes: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-pixel_noise_sigma_for_unmapped_landmarks: 0.8
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-max_unmapped_landmark_constraints: 51
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-max_total_visual_constraints: 102
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-sbr_mahalanobis_distance_threshold_factor: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-mahalanobis_distance_upper_bound_approximation: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-sbr_measurement_pixel_sigma_scale_factor: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-camera_intrinsics_random_walk_variance: 0.001
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-bearing_variance: 1.11111e-05
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-map_p_camera_variance: 0.000625
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-inverse_depth_variance: 0.000625
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-map_q_camera_variance: 0.000109662
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-use_simplified_noise_integration: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-use_block_monitor_for_online_calibration: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-initial_velocity_variance: 0.01
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-initial_roll_variance: 0.000685389
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-initial_pitch_variance: 0.000685389
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-gyro_noise_sigma: -1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-gyro_bias_sigma: -1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-accel_noise_sigma: -1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-accel_bias_sigma: -1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-output_vio_state_covariance: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-disable_expected_features_hints: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-max_consecutive_failed_inits_before_discarding_online_calibration: 7
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-discard_online_calibration_after_vio_fault: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-max_dropout_duration_for_tracking_initialization: 400ms
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-initialization_solver_type: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-use_inverse_depth_prioritizing_policy_for_slam_landmarks: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-max_accel_value_for_initialization: 17
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-enable_init_quality_gate: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-stationary_accel_threshold: 0.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-stationary_gyro_threshold_deg: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] vio-stationary_gyro_strict_threshold_deg: 0.96
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mapping_options:
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-enable_dsp: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-active_map_manager_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_publish_keyframe_position_baseline_meter_squared_threshold: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_publish_keyframe_orientation_diff_rad_threshold: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_publish_landmark_displacement_meter_threshold: 0.005
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_publish_keyframe_displacement_meter_threshold: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-multi_map_process_mode: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_optimizer_type: Ceres
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ceres_trust_region_strategy: 
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_mse_termination_callback: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pose_graph_optimizer_type: Ceres
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-enable_loop_closure: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-run_pgo_before_bundle_adjustment: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo_number_of_temporal_edges: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo_number_of_covisibility_edges: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pose_parameterization_type: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-odometry_drift_ratio: 0.006
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-min_odometry_translation_sigma_m: 0.004
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-min_odometry_rotation_sigma_rad: 0.0044
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-loop_translation_sigma: 0.05
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-loop_rotation_sigma: 0.009
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-max_loop_translation_err: 5.1962
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-max_loop_rotation_err: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-loop_edge_loss_scale: 6
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-loop_edge_loss_type: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-max_num_iterations: 20
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-propagate_result: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-min_translation_update_for_propagation: 0.1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-min_number_of_shared_landmarks_for_covisibility: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pgo-use_mixed_precision_solves: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-loop_closure_max_keyframe_matches: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-loop_closure_query_delta_time_sec: 0.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-loop_closure_query_every_nth_keyframe: -1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-loop_closure_keyframe_insert_every_nth: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-loop_closure_query_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-min_landmark_observations: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-min_landmark_observation_angle_rad: nullopt
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-min_landmark_distance_to_closest_observer: nullopt
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_landmark_distance_to_closest_observer: nullopt
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-landmark_associator_reprojection_error_threshold: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_optimizer_triangulation_reprojection_error_threshold: 7.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_marginalization_enable: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_marginalization_num_keyframes_to_marginalize: 20
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_marginalization_num_keyframes_to_retain: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_marginalization_solver_type: Simple
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-mapping_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-add_keyframe_delta_time_seconds: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-add_keyframe_delta_rotation_degrees: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-add_keyframe_delta_translation_meters: 0.06
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-add_keyframe_llc_percentage_threshold: 0.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-add_keyframe_min_llc_match_threshold: 30
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-enable_spatial_keyframing: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-spatial_keyframing_translation_delta: 0.3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-spatial_keyframing_rotation_delta: 30
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-spatial_keyframing_min_proximity_score: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-spatial_keyframing_min_num_matches: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-add_keyframe_first_epoch_travel_mode_delta_time_seconds: 0.2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-additional_opt_delta_time_seconds: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-additional_opt_delta_rotation_degrees: 15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-additional_opt_delta_translation_meters: 0.2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-additional_opt_min_keyframe_count: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-estimate_camera_intrinsics_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-estimate_imu_camera_extrinsics_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-estimate_imu_intrinsics: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_prior_terms_in_calibration: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-pinhole_camera_prior_sigma: 2.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_motion_constraints: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_keyframe_freezing_strategy: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-litecom_active_landmark_window_seconds: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-litecom_active_keyframe_window_seconds: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-litecom_enable_unconstrained_recovery_on_non_convergence: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-litecom_non_converged_cooldown_epochs: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_visual_constraints_sparsification: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-visual_constraints_temporal_downsampling_rate: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-persist_viwls_problem_across_outer_loop: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-linear_solver_type: default
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-estimate_landmarks: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_huber_loss_visual_cost_term: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-num_outlier_rejection_loops: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-bundle_adjustment_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-compute_landmark_covariances: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-allow_use_of_unconverged_results: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_galilean_imu_integrator: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-galilean_residual_model: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_consecutive_skipped_online_solves: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-always_run_optimization: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_z_of_pointlandmark_in_camera_frame: 15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_landmark_keypoint_pixel_sigma: 1.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-remove_outlier_landmark_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-remove_outlier_landmark_with_covariance_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-landmark_cov_cond_threshold: 55
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-landmark_outlier_rejection_threshold: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-visual_error_pixel_sigma_multiplier: 1.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-visual_error_huber_loss_multiplier: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-zero_velocity_error_sigma: 0.1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-zero_velocity_error_huber_loss_multiplier: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-is_gravity_constrained: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-enable_keypoint_pruning: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-enable_visual_constraint_compaction: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-remove_poorly_observed_landmarks: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_solver_memory_for_map_split: 100
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_num_keyframes_for_map_split: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_solver_memory_for_map_split: 100
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_vio_imu_calibration_estimate: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_vio_camera_intrinsics_calibration_estimate: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_vio_camera_extrinsics_calibration_estimate: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-imu_duration_upper_limit: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_num_of_inactive_maps: unset(device=4;offline=50)
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_map_solver_memory_use_in_mb_for_map_merging: 75
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_num_keyframes_for_map_merging: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-enable_unpersisted_memory_eviction: unset(device=true;offline=false)
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-total_recall_max_num_inactive_maps_buffer: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-keyframe_initialization_strategy: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-llc_search_type: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-llc_max_sq_distance_between_keyframes_for_covisibility_search: 100
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-reprojection_criteria: 
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-keyframe_growth_threshold_absolute: 2147483647
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-valid_landmark_growth_threshold_absolute: 2147483647
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-loop_closure_distance_delta_threshold_m: 3.40282e+38
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-max_map_optimizations_without_global_loop_closure: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-loop_closure_force_full_ba_threshold_m: 3.40282e+38
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-problem_type: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-xr_float_type: double
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-use_mixed_precision_solves: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-min_num_cross_adf_constraints: 9
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_max_delta_rotation_degrees: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_max_delta_translation_squared: 4
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_transformation_convergence_max_delta_rotation_degrees: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_transformation_convergence_max_delta_translation_squared: 0.04
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_enable_multi_candidate_consistency_verification: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_multi_candidate_threshold_position_meters: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_multi_candidate_threshold_orientation_radians: 0.174533
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_multi_candidate_min_inlier_ratio: 0.9
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-map_alignment_min_geom_inlier_ratio: 0.2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-threshold_position_meters: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-threshold_orientation_radians: 0.174
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-max_failed_alignment_attempts_for_isolated_map: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-alignment_backend: vocabulary_tree
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-enable_coincident_landmark_fusion: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-check_many_to_one_correspondences: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-ransac_2p1_distance_threshold: 0.3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-pseudo_huber_param: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-compute_landmark_covariances: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-vt_query_keyframe_min_spacing_m: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-reestimate_fused_landmarks_with_ba: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-enable_align_two_maps_with_reprojection_error: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-estimate_camera_intrinsics: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-unify_camera_intrinsics_in_ba: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-estimate_camera_extrinsics: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-maa-unify_camera_extrinsics_in_ba: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-max_landmarks_per_map: 5000
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_spatial_voxel_grid_filtering: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-voxel_grid_cell_size_meters: 0.2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-min_parallax_degrees: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-max_landmark_distance_meters: 8
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-min_landmark_observations: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-ratio_threshold: 0.9
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-max_hamming_distance: 128
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_cross_check: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-ransac_max_iterations: 2000
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-inlier_distance_threshold_meters: 0.15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-rigid_edge_length_tolerance_meters: 0.1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_prosac: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_guided_ransac_compatibility: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_adaptive_ransac_stopping: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-ransac_confidence: 0.999
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-random_seed: 42
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-refinement_distance_stages_meters: 0.1, 0.06, 0.035, 0.02
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_depth_uncertainty_weighting: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_huber_weighting: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-huber_delta_meters: 0.025
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_se3_manifold_polish: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-se3_polish_max_iterations: 4
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_anisotropic_covariance_weighting: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-min_num_inliers: 8
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-min_inlier_ratio: 0.1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-max_inlier_rmse_meters: 0.15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-final_inlier_distance_threshold_meters: 0.15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-min_quality_score: 85
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-min_inlier_bounding_box_diagonal_meters: 0.3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-max_condition_number: 50
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enforce_gravity_alignment: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-max_gravity_tilt_degrees: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-solve_gravity_aligned_4dof: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_cycle_consistency_check: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-cycle_consistency_max_translation_error_meters: 0.2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-cycle_consistency_max_rotation_error_degrees: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map-ddr-enable_co_optimization: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mapping_options_travel_mode:
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-enable_dsp: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-active_map_manager_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_publish_keyframe_position_baseline_meter_squared_threshold: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_publish_keyframe_orientation_diff_rad_threshold: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_publish_landmark_displacement_meter_threshold: 0.005
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_publish_keyframe_displacement_meter_threshold: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-multi_map_process_mode: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_optimizer_type: Ceres
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-ceres_trust_region_strategy: 
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_mse_termination_callback: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pose_graph_optimizer_type: Ceres
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-enable_loop_closure: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-run_pgo_before_bundle_adjustment: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo_number_of_temporal_edges: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo_number_of_covisibility_edges: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pose_parameterization_type: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-odometry_drift_ratio: 0.006
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-min_odometry_translation_sigma_m: 0.004
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-min_odometry_rotation_sigma_rad: 0.0044
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-loop_translation_sigma: 0.05
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-loop_rotation_sigma: 0.009
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-max_loop_translation_err: 5.1962
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-max_loop_rotation_err: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-loop_edge_loss_scale: 6
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-loop_edge_loss_type: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-max_num_iterations: 20
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-propagate_result: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-min_translation_update_for_propagation: 0.1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-min_number_of_shared_landmarks_for_covisibility: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pgo-use_mixed_precision_solves: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-loop_closure_max_keyframe_matches: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-loop_closure_query_delta_time_sec: 0.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-loop_closure_query_every_nth_keyframe: -1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-loop_closure_keyframe_insert_every_nth: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-loop_closure_query_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-min_landmark_observations: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-min_landmark_observation_angle_rad: nullopt
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-min_landmark_distance_to_closest_observer: nullopt
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-max_landmark_distance_to_closest_observer: nullopt
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-landmark_associator_reprojection_error_threshold: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_optimizer_triangulation_reprojection_error_threshold: 7.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_marginalization_enable: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_marginalization_num_keyframes_to_marginalize: 20
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_marginalization_num_keyframes_to_retain: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_marginalization_solver_type: Simple
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-mapping_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-add_keyframe_delta_time_seconds: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-add_keyframe_delta_rotation_degrees: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-add_keyframe_delta_translation_meters: 0.06
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-add_keyframe_llc_percentage_threshold: 0.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-add_keyframe_min_llc_match_threshold: 30
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-enable_spatial_keyframing: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-spatial_keyframing_translation_delta: 0.3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-spatial_keyframing_rotation_delta: 30
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-spatial_keyframing_min_proximity_score: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-spatial_keyframing_min_num_matches: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-add_keyframe_first_epoch_travel_mode_delta_time_seconds: 0.2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-additional_opt_delta_time_seconds: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-additional_opt_delta_rotation_degrees: 15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-additional_opt_delta_translation_meters: 0.2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-additional_opt_min_keyframe_count: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-estimate_camera_intrinsics_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-estimate_imu_camera_extrinsics_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-estimate_imu_intrinsics: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_prior_terms_in_calibration: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-pinhole_camera_prior_sigma: 2.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_motion_constraints: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_keyframe_freezing_strategy: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-litecom_active_landmark_window_seconds: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-litecom_active_keyframe_window_seconds: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-litecom_enable_unconstrained_recovery_on_non_convergence: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-litecom_non_converged_cooldown_epochs: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_visual_constraints_sparsification: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-visual_constraints_temporal_downsampling_rate: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-persist_viwls_problem_across_outer_loop: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-linear_solver_type: default
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-estimate_landmarks: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_huber_loss_visual_cost_term: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-num_outlier_rejection_loops: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-bundle_adjustment_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-compute_landmark_covariances: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-allow_use_of_unconverged_results: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_galilean_imu_integrator: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-galilean_residual_model: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-max_consecutive_skipped_online_solves: 5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-always_run_optimization: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-max_z_of_pointlandmark_in_camera_frame: 15
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-map_landmark_keypoint_pixel_sigma: 1.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-remove_outlier_landmark_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-remove_outlier_landmark_with_covariance_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-landmark_cov_cond_threshold: 55
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-landmark_outlier_rejection_threshold: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-visual_error_pixel_sigma_multiplier: 1.5
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-visual_error_huber_loss_multiplier: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-zero_velocity_error_sigma: 0.1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-zero_velocity_error_huber_loss_multiplier: 3
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-is_gravity_constrained: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-enable_keypoint_pruning: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-enable_visual_constraint_compaction: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-remove_poorly_observed_landmarks: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-max_solver_memory_for_map_split: 100
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-max_num_keyframes_for_map_split: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-max_solver_memory_for_map_split: 100
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] map_travel_mode-use_vio_imu_calibration_estimate: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_dsp_feature_processing: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_pose_manager_dsp_proxy: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] temporal_feature_matcher_type: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] pose_prediction_method: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] init_max_reprojection_error_per_landmark_in_pixels: 14
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] init_min_features_to_keyframe: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] init_min_landmarks_per_image: 9
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] expected_feature_frame_rate: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] moving_platform_detector_config:
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-enable_moving_platform_detector: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-mode: VisualInertialComparator
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-reset_vio_on_moving_platform: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-filter_alpha: 0.9
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-correction_position_delta_threshold: 0.03
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-use_velocity_variance: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-velocity_variance_threshold: 0.0005
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-velocity_variance_filter_alpha: 0.8
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-velocity_variance_nth_landmark: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-velocity_variance_landmark_distance: 10
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-relative_position_error_short_threshold_stddev: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-relative_position_error_long_threshold_stddev: 0.8
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] mpd-enable_extra_logging: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] moving_platform_support_type: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] max_sbr_failures_for_localization_reevaluation: 2
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_new_world_for_recovery_from_inertial_fallback: 1
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_partially_copy_for_map_publishing: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_persistence: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_total_recall: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] pose_manager_map_to_vio_query_mode: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] max_num_features_per_camera: 800
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] camera_stream_ids_for_tracking: (0, 0)
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] depth_camera_ids_for_tracking: 
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] stereo_matching_pairs: 
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] camera_ids_to_exclude_from_initialization: 
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] stereo_feature_matcher_type: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_pose_manager_adf_vio_smooth: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_keyframe_connection_manager: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] enable_pivot_adjustment_in_3dof_fallback: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] travel_mode_3dof_logger_record_duration: 0
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] memory_limit_behavior: nullopt
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] het_logging_dir: 
+  4900  4900 I native  : motion_tracking_context_config_helpers.cc:1777] [MTCC] deterministic_sbrloc_mode: kDisabled
+  4900  4900 I native  : motion_tracking_context.cc:1290] VPS data synchronizer is successfully initialized.
+  4900  4900 I native  : motion_tracking_context.cc:4868] MTC Enable CPU landmark triangulation
+  4900  4900 I native  : asset_manager_util.cc:65] Created global reference to asset manager.
+  4900  4900 I native  : session_create_implementation_shared.cc:1821] Normal detector created.
+  4900  4900 I native  : planar_target_tracking_manager.h:120] Config of PlanarTargetTrackingManager:
+  4900  4900 I native  : -pose_refinement_with_detection_interval_ns: 0
+  4900  4900 I native  : -min_interval_between_detections_ns: 500000000
+  4900  4900 I native  : -filter_parallax: false
+  4900  4900 I native  : -filter_result: true
+  4900  4900 I native  : -multiple_targets: true
+  4900  4900 I native  : -mini_detection: true
+  4900  4900 I native  : -tracking_mode: 1
+  4900  4900 I native  : planar_target_tracking_manager.h:131] -camera_stream_id: {0;0}
+  4900  4900 I native  : session_create_implementation.cc:464] ARCore feature image_prevent_callback_during_stop 2 is: = false
+  4900  4900 I native  : camera_config_manager.cc:726] UpdateBugFixes on CameraConfigManager is unimplemented!
+  4900  4900 I third_party/arcore/ar/core/android/sdk/arimage_jni.cc: Loading AImage symbols
+  4900  4900 I native  : session.cc:649] New session config:
+  4900  4900 I native  : ArConfig
+  4900  4900 I native  :  augmented_face_mode:           AR_AUGMENTED_FACE_MODE_DISABLED
+  4900  4900 I native  :  augmented_image_database:      <null>
+  4900  4900 I native  :  cloud_anchor_mode:             AR_CLOUD_ANCHOR_MODE_DISABLED
+  4900  4900 I native  :  depth_mode:                    AR_DEPTH_MODE_DISABLED
+  4900  4900 I native  :  semantic_mode:                AR_SEMANTIC_MODE_DISABLED
+  4900  4900 I native  :  focus_mode:                    AR_FOCUS_MODE_AUTO
+  4900  4900 I native  :  exposure_mode:                 AR_EXPOSURE_MODE_AUTO
