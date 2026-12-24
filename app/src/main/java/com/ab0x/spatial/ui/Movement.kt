@@ -42,6 +42,7 @@ fun MovementScreen(prefs: Prefs, start: Int, back: () -> Unit) {
         val watch = mic; val th = if (watch != null) Thread { Thread.sleep(1500); if (!stop) micBad = watch.failed }.apply { start() } else null
         onDispose { stop = true; tone?.stop(); mic?.stop(); ear.stop(); ear.onBlue = null; th?.interrupt() }
     }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { if (!Demo.on) on = false } // never leave the tone running behind another app
     LaunchedEffect(on, way) { while (on) { if (way == 0) { sonar.pending?.let { e -> sonar.pending = null; sonar.echo = e; val f = FloatArray(e.slice.size) { e.slice[it].toFloat() }; sonar.fall.add(f, -88f, -38f); level = e.strength; if (sonar.doppler.ready) note(e.moving, e.strength) }; delay(30) }
         else { level = if (Demo.on) .35 + max(0.0, 1.8 * sin(System.currentTimeMillis() / 2600.0)) else stir.level(android.os.SystemClock.elapsedRealtimeNanos() / 1e9); note(level > 1, level); delay(120) } } }
     LaunchedEffect(learnLeft > 0) { if (learnLeft > 0) { stir.startLearning(); while (learnLeft > 0) { delay(1000); learnLeft-- }; stir.stopLearning() } }

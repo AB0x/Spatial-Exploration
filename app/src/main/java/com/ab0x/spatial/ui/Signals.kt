@@ -32,12 +32,26 @@ import kotlin.math.*
 
 /** Asks for what a tool needs, says why, and gets out of the way once granted. */
 @Composable
-fun Gate(perms: List<String>, why: String, paint: Paint, body: @Composable () -> Unit) {
-    val c = LocalContext.current; var ok by remember { mutableStateOf(Demo.on || perms.all { c.granted(it) || it == android.Manifest.permission.ACCESS_COARSE_LOCATION }) }; var no by remember { mutableStateOf(false) }
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r -> ok = perms.all { c.granted(it) || it == android.Manifest.permission.ACCESS_COARSE_LOCATION }; no = !ok }
+fun Gate(perms: List<String>, why: String, paint: Paint, must: List<String> = perms, body: @Composable () -> Unit) {
+    val c = LocalContext.current; val prefs = remember { Prefs(c) }; val key = "asked ${perms.joinToString().hashCode()}"
+    fun has(l: List<String>) = l.all { c.granted(it) || it == android.Manifest.permission.ACCESS_COARSE_LOCATION }
+    // Parts that are only nice to have are asked for once, then left alone.
+    var ok by remember { mutableStateOf(has(perms) || (has(must) && prefs.num(key, 0.0) > 0)) }; var no by remember { mutableStateOf(false) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { prefs.put(key, 1.0); ok = has(must); no = !ok }
     if (ok || Demo.on) body() else Pad(top = 28.dp) {
         Txt(why, T.body); Btn("Allow and start", paint, Modifier.fillMaxWidth().padding(top = 18.dp)) { ask.launch(perms.toTypedArray()) }
-        if (no) { Txt("Not all of it was allowed. If Android no longer asks, turn it on in settings.", T.small, ink.dim, Modifier.padding(top = 12.dp)); Btn("Open settings", m = Modifier.fillMaxWidth().padding(top = 10.dp)) { c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", c.packageName, null))) } }
+        if (no) { Txt("Something this tool cannot do without was not allowed. For location, choose Precise. If Android no longer asks, turn it on in settings.", T.small, ink.dim, Modifier.padding(top = 12.dp)); Btn("Open settings", m = Modifier.fillMaxWidth().padding(top = 10.dp)) { c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", c.packageName, null))) } }
+    }
+}
+
+/** Runs something only while the screen is really in front of the person: it stops when the app is left and resumes on return. */
+@Composable
+fun WhileShown(vararg keys: Any?, start: () -> Unit, stop: () -> Unit) {
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(owner, *keys) {
+        var up = false
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_START && !up) { up = true; start() } else if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP && up) { up = false; stop() } }
+        owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o); if (up) stop() }
     }
 }
 
@@ -74,8 +88,8 @@ fun SpectrumScreen(start: Int, back: () -> Unit, firstBand: Int = 0) {
     val c = LocalContext.current; val paint = Paint.PURPLE; var tab by remember { mutableIntStateOf(start) }; var band by remember { mutableIntStateOf(firstBand) }
     ToolFrame("Spectrum", paint, back, listOf("Measure", "Live data", "How it works"), tab, { tab = it }) {
         if (tab == 2) { Lesson(Signals.spectrum, paint); return@ToolFrame }
-        Gate(Perms.place + Perms.wifi + Perms.blue + Perms.mic, "To list every transmitter, Android wants location, nearby devices and the microphone. The app only listens. Names and sounds stay on this phone.", paint) {
-            val ear = remember { RadioEar(c) }; DisposableEffect(Demo.on) { if (!Demo.on) ear.start(); onDispose { ear.stop() } }
+        Gate(Perms.place + Perms.wifi + Perms.blue + Perms.mic, "To list every transmitter, Android wants location, nearby devices and the microphone. The app only listens. Names and sounds stay on this phone.", paint, Perms.place) {
+            val ear = remember { RadioEar(c) }; WhileShown(Demo.on, start = { if (!Demo.on) ear.start() }, stop = { ear.stop() })
             val t by rememberTick(400); val made = if (Demo.on) RadioEar.demo(t * .4) else emptyList(); fun of(k: Kind) = if (Demo.on) made.filter { it.kind == k }.sortedByDescending { it.dbm } else if (t >= 0) ear.list(k) else emptyList()
             val sound = rememberSound(band == 0 || band == 6 || tab == 1)
             if (tab == 0) {
@@ -119,13 +133,13 @@ private fun Heard(e: Emitter) = Row(Modifier.fillMaxWidth().padding(vertical = 7
 @Composable
 private fun rememberSound(on: Boolean): State<FloatArray?> {
     val c = LocalContext.current; val out = remember { mutableStateOf<FloatArray?>(null) }
-    DisposableEffect(on, Demo.on) {
-        var mic: Mic? = null; var stop = false
-        if (on) { val sp = RealSpectrum(4096, 48000); val smooth = FloatArray(2048) { -120f }; fun put(s: FloatArray) { for (i in s.indices) smooth[i] += (s[i] - smooth[i]) * if (s[i] > smooth[i]) .6f else .2f; out.value = smooth.copyOf() }
-            if (Demo.on) Thread { val r = java.util.Random(2); var k = 0; while (!stop) { k++; put(FloatArray(2048) { i -> val f = i * 11.72; (-92 + r.nextGaussian() * 3 - f / 1500 + 34 * exp(-((f - 420) / 260).pow(2)) + 22 * exp(-((f - 1900) / 500).pow(2)) * (1 + .4 * sin(k / 6.0)) + (if (abs(f - 19000) < 40) 38 else 0)).toFloat() }); Thread.sleep(90) } }.start()
-            else mic = Mic(c, 4096, false) { x, _ -> put(sp.run(x)) }.also { it.start() } }
-        onDispose { stop = true; mic?.stop() }
-    }
+    val state = remember { arrayOf<Any?>(null, false) } // microphone, stop flag for the invented feed
+    WhileShown(on, Demo.on, start = {
+        if (on) { val sp = RealSpectrum(4096, 48000); val smooth = FloatArray(2048) { -120f }; val dead = BooleanArray(1); state[1] = dead
+            fun put(s: FloatArray) { for (i in s.indices) smooth[i] += (s[i] - smooth[i]) * if (s[i] > smooth[i]) .6f else .2f; out.value = smooth.copyOf() }
+            if (Demo.on) Thread { val r = java.util.Random(2); var k = 0; while (!dead[0]) { k++; put(FloatArray(2048) { i -> val f = i * 11.72; (-92 + r.nextGaussian() * 3 - f / 1500 + 34 * exp(-((f - 420) / 260).pow(2)) + 22 * exp(-((f - 1900) / 500).pow(2)) * (1 + .4 * sin(k / 6.0)) + (if (abs(f - 19000) < 40) 38 else 0)).toFloat() }); Thread.sleep(90) } }.start()
+            else if (c.granted(android.Manifest.permission.RECORD_AUDIO)) state[0] = Mic(c, 4096, false) { x, _ -> put(sp.run(x)) }.also { it.start() } }
+    }, stop = { (state[1] as? BooleanArray)?.set(0, true); (state[0] as? Mic)?.stop(); state[0] = null })
     return out
 }
 
@@ -138,7 +152,7 @@ private fun Dial2(all: List<Emitter>, sound: State<FloatArray?>, m: Modifier) {
     Canvas(m.clip(RoundedCornerShape(6.dp)).background(k.slab)) {
         val pad = 12.dp.toPx(); val w = size.width - 2 * pad; val h1 = size.height * .6f; val base = h1 - 24.dp.toPx(); val top = 34.dp.toPx()
         fun x(f: Double) = pad + w * (ln(f / 600) / ln(7200 / 600.0)).toFloat()
-        label(tm, "Radio", pad, 9.dp.toPx(), k.text, false); for (f in listOf(700, 1000, 1500, 2400, 5000, 7000)) { drawLine(k.line.copy(alpha = .5f), Offset(x(f.toDouble()), top), Offset(x(f.toDouble()), base), 1f); label(tm, if (f < 1000) "$f MHz" else "${(f / 1000.0).f(if (f % 1000 == 0) 0 else 1)}", x(f.toDouble()), base + 5.dp.toPx(), k.dim) }
+        label(tm, "Radio", pad, 9.dp.toPx(), k.text, false); for (f in listOf(700, 1000, 1500, 2400, 5000, 7000)) { drawLine(k.line.copy(alpha = .5f), Offset(x(f.toDouble()), top), Offset(x(f.toDouble()), base), 1f); label(tm, if (f < 1000) "$f MHz" else if (f == 1000) "1 GHz" else (f / 1000.0).f(if (f % 1000 == 0) 0 else 1), x(f.toDouble()), base + 5.dp.toPx(), k.dim) }
         drawLine(k.line, Offset(pad, base), Offset(pad + w, base), 1.5.dp.toPx())
         for (e in all.sortedBy { it.dbm }) { val lo = if (e.kind == Kind.SATELLITE) -160.0 else if (e.kind == Kind.CELL) -130.0 else -100.0; val hi = if (e.kind == Kind.SATELLITE) -125.0 else if (e.kind == Kind.CELL) -70.0 else -35.0
             val y = base - (base - top) * (((e.dbm - lo) / (hi - lo)).coerceIn(.06, 1.0)).toFloat(); val wd = max(3.dp.toPx(), x(e.mhz + e.width / 2) - x(max(601.0, e.mhz - e.width / 2))); drawLine(cols[e.kind]!!.copy(alpha = .72f), Offset(x(e.mhz.coerceIn(610.0, 7190.0)), base), Offset(x(e.mhz.coerceIn(610.0, 7190.0)), y), wd, if (wd < 12.dp.toPx()) StrokeCap.Round else StrokeCap.Butt) }
@@ -156,7 +170,7 @@ private fun Humps(wifi: List<Emitter>, blue: List<Emitter>, lo: Double, hi: Doub
         val l = 34.dp.toPx(); val w = size.width - l - 10.dp.toPx(); val top = 26.dp.toPx(); val base = size.height - 26.dp.toPx(); fun x(f: Double) = l + w * ((f - lo) / (hi - lo)).toFloat()
         fun y(d: Double) = base - (base - top) * ((d + 100) / 70).coerceIn(.02, 1.0).toFloat()
         for (d in listOf(-90, -70, -50, -30)) { drawLine(k.line.copy(alpha = .45f), Offset(l, y(d.toDouble())), Offset(l + w, y(d.toDouble())), 1f); label(tm, "$d".replace('-', '−'), 4.dp.toPx(), y(d.toDouble()) - 7.dp.toPx(), k.dim, false) }
-        label(tm, "dBm", 4.dp.toPx(), 5.dp.toPx(), k.dim, false); label(tm, "channel", size.width, size.height - 40.dp.toPx(), k.dim); for ((f, s) in ticks) { drawLine(k.line, Offset(x(f), base), Offset(x(f), base + 4.dp.toPx()), 1.5.dp.toPx()); label(tm, s, x(f), base + 6.dp.toPx(), k.dim) }
+        label(tm, "dBm", 4.dp.toPx(), 5.dp.toPx(), k.dim, false); label(tm, "Ch.", 4.dp.toPx(), base + 6.dp.toPx(), k.dim, false); for ((f, s) in ticks) { drawLine(k.line, Offset(x(f), base), Offset(x(f), base + 4.dp.toPx()), 1.5.dp.toPx()); label(tm, s, x(f), base + 6.dp.toPx(), k.dim) }
         blue.firstOrNull()?.let { b -> for (f in listOf(2402.0, 2426.0, 2480.0)) drawLine(pink.copy(alpha = .8f), Offset(x(f), base), Offset(x(f), y(b.dbm)), 4.dp.toPx(), StrokeCap.Round) }
         val taken = ArrayList<Rect>()
         for (e in wifi.sortedBy { it.dbm }) { val c = cols[abs(e.id.hashCode()) % cols.size]; val a = x(e.mhz - e.width / 2); val b = x(e.mhz + e.width / 2); val s = (b - a) * .12f; val t = y(e.dbm); val p = Path().apply { moveTo(a - s * .4f, base); lineTo(a + s, t); lineTo(b - s, t); lineTo(b + s * .4f, base); close() }; drawPath(p, c.copy(alpha = .13f)); drawPath(p, c, style = Stroke(2.dp.toPx(), join = StrokeJoin.Round)) }

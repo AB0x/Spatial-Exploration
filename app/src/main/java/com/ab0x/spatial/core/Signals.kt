@@ -83,10 +83,10 @@ class Stir(private val windowSec: Double = 2.5) {
 
 /** Finds which way a transmitter lies from strength read while turning on the spot, with the body as the reflector behind the antenna. */
 class Sweep {
-    private val sum = DoubleArray(36); private val n = IntArray(36)
-    @Synchronized fun add(headingDeg: Double, dbm: Double) { val b = (Math.floorMod(headingDeg.roundToInt(), 360)) / 10; sum[b] += dbm; n[b]++ }
-    @Synchronized fun clear() { sum.fill(0.0); n.fill(0) }
-    @Synchronized fun bins() = DoubleArray(36) { if (n[it] == 0) Double.NaN else sum[it] / n[it] }
+    private val mean = DoubleArray(36); private val n = IntArray(36)
+    @Synchronized fun add(headingDeg: Double, dbm: Double) { val b = (Math.floorMod(headingDeg.roundToInt(), 360)) / 10; n[b]++; mean[b] += (dbm - mean[b]) * max(1.0 / n[b], .12) } // recent turns count for more, so the picture follows a partner who moves
+    @Synchronized fun clear() { mean.fill(0.0); n.fill(0) }
+    @Synchronized fun bins() = DoubleArray(36) { if (n[it] == 0) Double.NaN else mean[it] }
     val covered get() = n.count { it > 0 } / 36.0
 
     class Bearing(val deg: Double, val depth: Double, val sigma: Double)

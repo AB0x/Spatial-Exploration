@@ -35,14 +35,14 @@ private val ears = listOf(Spot("Mains hum", 120.0, Mode.USB), Spot("Voice", 300.
 
 @Composable
 fun RadioScreen(prefs: Prefs, start: Int, back: () -> Unit) {
-    val c = LocalContext.current; val paint = Paint.PURPLE; var tab by remember { mutableIntStateOf(start) }; val e = remember { SdrEngine(c) }; DisposableEffect(Unit) { onDispose { e.stop() } }
-    var src by remember { mutableStateOf(RadioSource.entries[prefs.num("sdrSource", 0.0).toInt().coerceIn(0, 2)]) }; var host by remember { mutableStateOf(prefs.text("sdrHost", "192.168.1.10")) }; var port by remember { mutableIntStateOf(prefs.num("sdrPort", 1234.0).toInt()) }
+    val c = LocalContext.current; val paint = Paint.PURPLE; var tab by remember { mutableIntStateOf(start) }; val e = remember { SdrEngine(c) }; WhileShown(start = {}, stop = { e.stop() })
+    var src by remember { mutableStateOf(if (Demo.on) RadioSource.USB else if (Demo.rehearse) RadioSource.NETWORK else RadioSource.entries[prefs.num("sdrSource", 0.0).toInt().coerceIn(0, 2)]) }; var host by remember { mutableStateOf(if (Demo.rehearse) "10.0.2.2" else prefs.text("sdrHost", "192.168.1.10")) }; var port by remember { mutableIntStateOf(prefs.num("sdrPort", 1234.0).toInt()) }
     var ask by remember { mutableStateOf("") }; var missing by remember { mutableStateOf(false) }; val t by rememberTick(50); val fall = remember { Fall(360, 170) }; var peak by remember { mutableStateOf(FloatArray(0)) }; var auto by remember { mutableStateOf(true) }
     var lo by remember { mutableFloatStateOf(-110f) }; var hi by remember { mutableFloatStateOf(-30f) }; var vol by remember { mutableDoubleStateOf(prefs.num("sdrVol", 70.0)) }; SideEffect { e.volume = (vol / 100).toFloat() }
-    LaunchedEffect(Demo.on) { if (Demo.on) { vol = 0.0; e.start(RadioSource.USB, "", 0, true) } }
+    LaunchedEffect(Demo.on) { if (Demo.on) { vol = 0.0; e.start(RadioSource.USB, "", 0, true) } else if (Demo.rehearse) { e.use(Mode.WFM); e.tune(98e6); e.start(RadioSource.NETWORK, host, port, false) } }
     LaunchedEffect(e.frames, t) { val s = e.spectrum; if (s.isNotEmpty() && e.running) { val sorted = s.copyOf().also { it.sort() }; val f = sorted[s.size / 4]; lo += (f - 6 - lo) * .08f; hi += (max(f + 45, sorted.last() + 4) - hi) * .08f; fall.add(s, lo + 4, hi); peak = if (peak.size != s.size) s.copyOf() else FloatArray(s.size) { max(s[it], peak[it] - .12f) } } }
     val drv = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r -> if (r.resultCode == Activity.RESULT_OK) e.start(RadioSource.USB, "127.0.0.1", 14423, false) else e.note = r.data?.getStringExtra("detailed_exception_message") ?: "The driver could not open a receiver. Is it plugged in?" }
-    val wide = e.rate > 48000; val lowHz = if (wide) e.centre - e.rate / 2 else 0.0; val spanHz = if (wide) e.rate.toDouble() else 24000.0
+    val wide = if (e.running) e.rate > 48000 else src != RadioSource.MIC; val mid = if (e.running && e.centre > 0) e.centre else e.tuned; val lowHz = if (wide) mid - 480e3 else 0.0; val spanHz = if (wide) 960e3 else 24000.0
     fun begin() { missing = false; e.note = ""; prefs.put("sdrSource", src.ordinal.toDouble()); when (src) { RadioSource.MIC -> e.start(src, "", 0, false); RadioSource.NETWORK -> e.start(src, host, port, false)
         RadioSource.USB -> try { drv.launch(Intent(Intent.ACTION_VIEW, Uri.parse("iqsrc://-a 127.0.0.1 -p 14423 -s 960000 -f ${max(24e6, e.tuned).toLong()}"))) } catch (x: ActivityNotFoundException) { missing = true } } }
     fun show(hz: Double) = if (hz >= 1e6) (hz / 1e6).f(3) to "MHz" else (hz / 1000).f(2) to "kHz"
@@ -50,7 +50,7 @@ fun RadioScreen(prefs: Prefs, start: Int, back: () -> Unit) {
     ToolFrame("Software radio", paint, back, listOf("Measure", "Live data", "How it works"), tab, { tab = it }) {
         if (tab == 2) { Lesson(Signals.radio, paint); return@ToolFrame }
         if (tab == 0) Pad(top = 14.dp) {
-            Pick(listOf(RadioSource.MIC to "Microphone", RadioSource.USB to "USB receiver", RadioSource.NETWORK to "Over Wi-Fi"), src, paint) { if (it != src) { e.stop(); src = it } }
+            Pick(listOf(RadioSource.MIC to "Microphone", RadioSource.USB to "USB receiver", RadioSource.NETWORK to "Over Wi-Fi"), src, paint) { if (it != src) { e.stop(); src = it; peak = FloatArray(0); if (it == RadioSource.MIC) { if (e.mode == Mode.WFM) e.use(Mode.USB); e.tune(1000.0) } else if (e.tuned < 24e6) { e.use(Mode.WFM); e.tune(98e6) } } }
             val (v, u) = show(e.tuned); Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.Bottom) { Reading(v, u, T.hero.copy(fontSize = T.hero.fontSize * .78f, lineHeight = T.hero.lineHeight * .78f), m = Modifier.weight(1f)); Txt(if (e.running) "${e.level.f(0)} dB" else "", T.mid, ink.dim, Modifier.padding(bottom = 11.dp)) }
             Tuned(e.spectrum, peak, lo, hi, lowHz, spanHz, e.tuned, e.mode, wide, Modifier.fillMaxWidth().padding(top = 6.dp).height(150.dp)) { e.tune(it) }
             FallView(fall, Modifier.fillMaxWidth().padding(top = 4.dp).height(150.dp)) { val x = ((e.tuned - lowHz) / spanHz).toFloat() * size.width; drawLine(Color(0xAAFFFFFF), Offset(x, 0f), Offset(x, size.height), 1.dp.toPx()) }
@@ -59,7 +59,7 @@ fun RadioScreen(prefs: Prefs, start: Int, back: () -> Unit) {
             Gate(if (src == RadioSource.MIC) Perms.mic else emptyList(), "The microphone is a radio receiver for sound: 0 to 24 kHz. Allow it to tune around in there.", paint) { Column {
                 Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn(if (e.running) "Stop" else "Start", if (e.running) null else paint, Modifier.weight(1f)) { if (e.running) e.stop() else begin() }; Btn("Type a frequency", m = Modifier.weight(1f)) { ask = "freq" } } } }
             val step = if (!wide) 100.0 else if (e.mode == Mode.WFM) 100e3 else if (e.mode == Mode.USB || e.mode == Mode.LSB) 500.0 else 12.5e3
-            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn("− ${show(step).let { if (step >= 1e6) it.first else "${(step / 1000).f(if (step % 1000 == 0.0) 0 else 1)}" }} kHz", m = Modifier.weight(1f)) { e.tune(e.tuned - step) }; Btn("+ ${(step / 1000).f(if (step % 1000 == 0.0) 0 else 1)} kHz", m = Modifier.weight(1f)) { e.tune(e.tuned + step) } }
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Btn("− ${(step / 1000).f(if (step % 1000 == 0.0) 0 else 1)} kHz", m = Modifier.weight(1f)) { e.tune(e.tuned - step) }; Btn("+ ${(step / 1000).f(if (step % 1000 == 0.0) 0 else 1)} kHz", m = Modifier.weight(1f)) { e.tune(e.tuned + step) } }
             Head("How to decode"); Pick(Mode.entries.filter { wide || src != RadioSource.MIC || it != Mode.WFM }.map { it to it.title }, e.mode, paint) { e.use(it) }; Txt(e.mode.what + ".", T.small, ink.dim, Modifier.padding(top = 8.dp))
             Dial("Volume", vol, "%", 10.0, 0, 0.0, 100.0) { vol = it; prefs.put("sdrVol", it) }
             Head("Places to start"); (if (src == RadioSource.MIC && !Demo.on) ears else air).chunked(2).forEach { r -> Row(Modifier.padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { r.forEach { s -> Btn(s.name, m = Modifier.weight(1f)) { e.use(s.mode); e.tune(s.hz) } } } }
