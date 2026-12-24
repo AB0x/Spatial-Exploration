@@ -20,6 +20,11 @@ adb -s emulator-5554 shell am force-stop $A; adb -s emulator-5554 shell am start
 adb -s emulator-5554 shell am force-stop $A; adb -s emulator-5554 shell am start -n $A/.MainActivity --es screen RADIO --ei tab 1 --ez rehearse true >/dev/null; sleep 10; adb -s emulator-5554 exec-out screencap -p > shots/pair_rtl2.png
 # Live microphone paths
 adb -s emulator-5554 shell am force-stop $A; adb -s emulator-5554 shell am start -n $A/.MainActivity --es screen MOVEMENT >/dev/null; sleep 5; adb -s emulator-5554 shell input tap 290 1670; sleep 8; adb -s emulator-5554 exec-out screencap -p > shots/pair_move.png
-adb -s emulator-5554 shell input keyevent HOME; sleep 2; adb -s emulator-5554 shell dumpsys audio | grep -E "state:started" | grep -i "$(adb -s emulator-5554 shell pidof $A)" > shots/after_home.txt; echo "players still running after leaving: $(wc -l < shots/after_home.txt)" >> $O
+# Nothing may keep sounding once the app is left. Try it several times, since a slip here depends on timing.
+for k in 1 2 3 4 5; do
+  adb -s emulator-5554 shell am force-stop $A; adb -s emulator-5554 shell am start -W -n $A/.MainActivity --es screen MOVEMENT >/dev/null; sleep 4; adb -s emulator-5554 shell input tap 290 1670; sleep 4
+  P=$(adb -s emulator-5554 shell pidof $A); D=$(adb -s emulator-5554 shell dumpsys audio | grep "state:started" | grep -c "/$P "); adb -s emulator-5554 shell input keyevent HOME; sleep 2
+  L=$(adb -s emulator-5554 shell dumpsys audio | grep "state:started" | grep -c "/$P "); echo "try $k: sounding during $D, after leaving $L" >> $O; done
 for d in 5554 5556; do adb -s emulator-$d logcat -d -b crash | grep -A25 "$A" > shots/crash_$d.txt; adb -s emulator-$d logcat -d | grep -iE "BtGatt|bt_stack.*adv|AndroidRuntime|spatial" | tail -60 > shots/log_$d.txt; done
+grep -qE 'after leaving [1-9]' $O && exit 1
 exit 0

@@ -26,6 +26,10 @@ private class Event(val at: Long, var last: Long, var top: Double)
 private class Sonar(val doppler: Doppler) { val fall = Fall(2 * doppler.reach + 1, 150); var echo by mutableStateOf<Doppler.Echo?>(null); @Volatile var pending: Doppler.Echo? = null; private val buf = FloatArray(doppler.size); private var have = 0
     fun feed(x: FloatArray) { System.arraycopy(buf, x.size, buf, 0, buf.size - x.size); System.arraycopy(x, 0, buf, buf.size - x.size, x.size); have += x.size; if (have >= buf.size) pending = doppler.run(buf) } }
 
+/** What is sounding and listening right now. */
+private class Running { @Volatile var now: Turn? = null
+    class Turn { @Volatile var over = false; var tone: Tone? = null; var mic: Mic? = null; fun end() { over = true; tone?.stop(); mic?.stop() } } }
+
 @Composable
 fun MovementScreen(prefs: Prefs, start: Int, back: () -> Unit) {
     val c = LocalContext.current; val paint = Paint.PURPLE; var tab by remember { mutableIntStateOf(start) }; var way by remember { mutableIntStateOf(0) }; var on by remember { mutableStateOf(Demo.on) }
@@ -33,16 +37,16 @@ fun MovementScreen(prefs: Prefs, start: Int, back: () -> Unit) {
     val sonar = remember { Sonar(Doppler(RATE, 19000.0)) }; val stir = remember { Stir() }; val ear = remember { RadioEar(c) }; var learnLeft by remember { mutableIntStateOf(0) }; val tick by rememberTick(60); var level by remember { mutableDoubleStateOf(0.0) }; var micBad by remember { mutableStateOf(false) }
     fun note(moving: Boolean, v: Double) { val now = System.currentTimeMillis(); trail += v.toFloat(); if (trail.size > 200) trail.removeAt(0); val e = events.firstOrNull(); if (moving) { if (e != null && now - e.last < 1500) { e.last = now; e.top = max(e.top, v) } else { events.add(0, Event(now, now, v)); if (events.size > 30) events.removeAt(30) } } }
 
-    DisposableEffect(on, way, Demo.on) {
-        var tone: Tone? = null; var mic: Mic? = null; var stop = false; trail.clear()
+    // Started and stopped by the app coming and going, not by redrawing: Android stops redrawing first, which could leave the tone on.
+    val run = remember { Running() }
+    WhileShown(on, way, Demo.on, start = { val my = Running.Turn(); run.now = my; trail.clear()
         if (on && way == 0) { sonar.doppler.relearn()
-            if (Demo.on) Thread { val r = Random(3); var k = 0; val fs = RATE; while (!stop) { val t0 = k * 2048L; val b = FloatArray(2048) { i -> val t = (t0 + i) / fs.toDouble(); val v = .9 * sin(t * .9) * (if ((t % 9) in 2.5..7.5) 1.0 else 0.0); (.3 * sin(2 * PI * 19000 * t) + (if (v != 0.0) .3 * .008 * sin(2 * PI * 19000 * t + 696 * -cos(t * .9) / .9 * .9) else 0.0) + r.nextGaussian() * .0004).toFloat() }; sonar.feed(b); k++; Thread.sleep(43) } }.start()
-            else { tone = Tone(19000.0, .5f); mic = Mic(c, 2048, false) { x, _ -> sonar.feed(x) }.also { it.start() } } }
+            if (Demo.on) Thread { val r = Random(3); var k = 0; val fs = RATE; while (!my.over) { val t0 = k * 2048L; val b = FloatArray(2048) { i -> val t = (t0 + i) / fs.toDouble(); val v = .9 * sin(t * .9) * (if ((t % 9) in 2.5..7.5) 1.0 else 0.0); (.3 * sin(2 * PI * 19000 * t) + (if (v != 0.0) .3 * .008 * sin(2 * PI * 19000 * t + 696 * -cos(t * .9) / .9 * .9) else 0.0) + r.nextGaussian() * .0004).toFloat() }; sonar.feed(b); k++; Thread.sleep(43) } }.start()
+            else { my.tone = Tone(19000.0, .5f); my.mic = Mic(c, 2048, false) { x, _ -> sonar.feed(x) }.also { it.start() } } }
         if (on && way == 1 && !Demo.on) { ear.onBlue = { id, rssi, ns -> stir.add(id, ns / 1e9, rssi.toDouble()) }; ear.start(setOf(Kind.BLUETOOTH)) }
-        val watch = mic; val th = if (watch != null) Thread { Thread.sleep(1500); if (!stop) micBad = watch.failed }.apply { start() } else null
-        onDispose { stop = true; tone?.stop(); mic?.stop(); ear.stop(); ear.onBlue = null; th?.interrupt() }
-    }
-    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { if (!Demo.on) on = false } // never leave the tone running behind another app
+        my.mic?.let { m -> Thread { Thread.sleep(1500); if (!my.over) micBad = m.failed }.start() }
+    }, stop = { run.now?.end(); run.now = null; ear.stop(); ear.onBlue = null })
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { if (!Demo.on) on = false }
     LaunchedEffect(on, way) { while (on) { if (way == 0) { sonar.pending?.let { e -> sonar.pending = null; sonar.echo = e; val f = FloatArray(e.slice.size) { e.slice[it].toFloat() }; sonar.fall.add(f, -88f, -38f); level = e.strength; if (sonar.doppler.ready) note(e.moving, e.strength) }; delay(30) }
         else { level = if (Demo.on) .35 + max(0.0, 1.8 * sin(System.currentTimeMillis() / 2600.0)) else stir.level(android.os.SystemClock.elapsedRealtimeNanos() / 1e9); note(level > 1, level); delay(120) } } }
     LaunchedEffect(learnLeft > 0) { if (learnLeft > 0) { stir.startLearning(); while (learnLeft > 0) { delay(1000); learnLeft-- }; stir.stopLearning() } }
