@@ -28,8 +28,8 @@ class SdrEngine(private val c: Context) {
 
     fun tune(hz: Double) { tuned = hz; if (rate > 48000 && abs(hz - centre) > 380e3 || rate > 48000 && centre == 0.0) { centre = max(24e6, hz - 130e3); command { it.frequency(centre.toLong()) } } }
     fun use(m: Mode) { mode = m; fresh = true }
-    fun setGain(g: Int?) { gain = g; command { it.gain(g) } }
-    fun setPpm(v: Int) { ppm = v; command { it.ppm(v) } }
+    fun gainTo(g: Int?) { gain = g; command { it.gain(g) } }
+    fun ppmTo(v: Int) { ppm = v; command { it.ppm(v) } }
     private fun command(f: (RtlTcp) -> Unit) { val l = link ?: return; Thread { runCatching { f(l) } }.start() }
 
     fun start(src: RadioSource, host: String, port: Int, demo: Boolean) {
