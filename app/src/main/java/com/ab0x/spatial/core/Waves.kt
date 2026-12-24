@@ -33,11 +33,13 @@ class Doppler(val fs: Int, val tone: Double, private val c: Double = 343.0) {
     private val sp = RealSpectrum(size, fs); private val mid = (tone / sp.hzPerBin).roundToInt()
     private val quiet = FloatArray(2 * reach + 1); private var learned = 0
     val ready get() = learned >= LEARN
-    private companion object { const val LEARN = 20 }
+    companion object { private const val LEARN = 20
+        /** Below this the tone is not reaching the microphone, and everything beside it is only noise. */
+        const val DEAF = -72.0 }
     /** Metres per second for one bin of shift. Halved because the echo is shifted going out and coming back. */
     val speedPerBin = sp.hzPerBin * c / (2 * tone)
 
-    class Echo(val slice: FloatArray, val towards: Double, val away: Double, val speed: Double, val carrier: Double) { val strength get() = max(towards, away); val moving get() = strength > 5 }
+    class Echo(val slice: FloatArray, val towards: Double, val away: Double, val speed: Double, val carrier: Double) { val strength get() = max(towards, away); val moving get() = strength > 5; val heard get() = carrier > DEAF }
 
     fun relearn() { learned = 0; quiet.fill(0f) }
 
@@ -45,6 +47,7 @@ class Doppler(val fs: Int, val tone: Double, private val c: Double = 343.0) {
         val s = sp.run(x, from); val car = (mid - 2..mid + 2).maxOf { s[it] }.toDouble()
         // Three neighbouring bins together jitter less than one.
         val v = FloatArray(2 * reach + 1) { val b = mid - reach + it; ((s[b - 1] + s[b] + s[b + 1]) / 3 - car).toFloat() }
+        if (car < DEAF) return Echo(FloatArray(v.size) { -200f }, 0.0, 0.0, 0.0, car)
         if (!ready) { learned++; for (i in v.indices) quiet[i] += (v[i] - quiet[i]) / learned; return Echo(v, 0.0, 0.0, 0.0, car) }
         for (i in v.indices) { val o = v[i] - quiet[i]; if (o < 5) quiet[i] += o * .01f }
         // Total energy beside the carrier compared with the quiet room, in dB. Pure noise stays within about 3.

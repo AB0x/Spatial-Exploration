@@ -43,6 +43,7 @@ class SignalTest {
         var calm = 0.0; var busy = 0; var sp = 0.0; var n = 0; var at = 0
         while (at + d.size < x.size) { val e = d.run(x, at); if (at + d.size < fs * 2.5) { if (d.ready) calm = max(calm, e.strength) } else if (at > fs * 2.6) { n++; if (e.towards > e.away && e.moving) busy++; sp += e.speed }; at += 2048 }
         check(calm < 4) { "calm $calm" }; check(busy > n * .9) { "saw $busy of $n" }; near(v, sp / n, .15, "walking speed")
+        val deaf = Doppler(fs, f); val hiss = FloatArray(deaf.size) { (r.nextGaussian() * .003).toFloat() }; repeat(40) { check(!deaf.run(hiss).moving && !deaf.ready) { "moved without a tone" } }
     }
 
     /** Two phones 4.2 m apart, with different clocks, unknown playback delays, noise and a wall echo louder than the direct sound. */

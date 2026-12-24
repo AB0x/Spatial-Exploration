@@ -18,7 +18,8 @@ while True:
     def hear():
         d = b""
         while True:
-            x = c.recv(64)
+            try: x = c.recv(64)
+            except OSError: return
             if not x: return
             d += x
             while len(d) >= 5:
