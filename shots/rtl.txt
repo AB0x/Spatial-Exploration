@@ -1,0 +1,13 @@
+listening
+client ('127.0.0.1', 50780)
+command 2 960000
+command 5 0
+command 3 0
+command 1 97870000
+gone [Errno 32] Broken pipe
+client ('127.0.0.1', 48244)
+command 2 960000
+command 5 0
+command 3 0
+command 1 97870000
+gone [Errno 32] Broken pipe

@@ -1,0 +1,60 @@
+12-24 22:46:02.042  1046  1255 D BtGatt.GattService: onScanFilterConfig() - clientIf=4, action = 0 status = 0, filterType=0, availableSpace=0
+12-24 22:46:02.042  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:02.042  1046  1316 D BtGatt.ScanManager: configureFilterParamter 500 10000 1 0
+12-24 22:46:02.042  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=4, status=0, action=0, availableSpace=0
+12-24 22:46:02.042  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:02.050  1046  1255 D BtGatt.GattService: onScanFilterConfig() - clientIf=4, action = 0 status = 0, filterType=0, availableSpace=0
+12-24 22:46:02.050  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:02.050  1046  1316 D BtGatt.ScanManager: configureFilterParamter 500 10000 1 0
+12-24 22:46:02.050  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=4, status=0, action=0, availableSpace=0
+12-24 22:46:02.050  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:02.050  1046  1316 D BtGatt.ScanManager: configureRegularScanParams() - queue=4
+12-24 22:46:02.050  1046  1316 D BtGatt.ScanManager: apply scan timeout (300000)to scannerId 4
+12-24 22:46:05.082  1046  5178 D BtGatt.GattService: stopScan() - queue size =4
+12-24 22:46:05.083  1046  5178 D BtGatt.GattService: unregisterScanner() - scannerId=2
+12-24 22:46:05.084  1046  1316 D BtGatt.ScanManager: handling stopping scan  [ScanClient scanModeApp 2 scanModeUsed 2 [appScanStats com.google.uid.shared:10128]]
+12-24 22:46:05.084  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-24 22:46:05.084  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-24 22:46:05.084  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-24 22:46:05.084  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-24 22:46:05.084  1046  1316 D BtGatt.ScanManager: configureRegularScanParams() - queue=3
+12-24 22:46:05.133  1046  5178 D BtGatt.GattService: registerScanner() - UUID=e722e457-33ee-40d0-98be-e4b756994e03
+12-24 22:46:05.133  1046  1255 D BtGatt.GattService: onScannerRegistered() - UUID=e722e457-33ee-40d0-98be-e4b756994e03, scannerId=2, status=0
+12-24 22:46:05.141  1046  5178 D BtGatt.GattService: start scan with filters
+12-24 22:46:05.141  1046  5178 D BtGatt.GattService: enforcePrivilegedPermissionIfNeeded([BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=0000fff6-0000-1000-8000-00805f9b34fb, mServiceData=[0], mServiceDataMask=[0], mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=0000fe2c-0000-1000-8000-00805f9b34fb, mServiceData=[0], mServiceDataMask=[0], mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null]])
+12-24 22:46:05.144  1046  5178 D BtGatt.ScanManager: startScan()  [ScanClient scanModeApp 1 scanModeUsed 1 [appScanStats com.google.uid.shared:10128]]
+12-24 22:46:05.147  1046  1316 D BtGatt.ScanManager: handling starting scan
+12-24 22:46:05.147  1046  1255 D BtGatt.GattService: onScanFilterEnableDisabled() - clientIf=2, status=0, action=1
+12-24 22:46:05.147  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-24 22:46:05.222  1046  1255 D BtGatt.GattService: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+12-24 22:46:05.222  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-24 22:46:05.223  1046  1316 D BtGatt.ScanManager: configureFilterParamter 500 10000 1 0
+12-24 22:46:05.223  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-24 22:46:05.223  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-24 22:46:05.224  1046  1255 D BtGatt.GattService: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+12-24 22:46:05.224  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-24 22:46:05.226  1046  1316 D BtGatt.ScanManager: configureFilterParamter 500 10000 1 0
+12-24 22:46:05.226  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-24 22:46:05.226  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 2 status - 0
+12-24 22:46:05.226  1046  1316 D BtGatt.ScanManager: configureRegularScanParams() - queue=4
+12-24 22:46:05.226  1046  1316 D BtGatt.ScanManager: apply scan timeout (300000)to scannerId 2
+12-24 22:46:07.698  1046  5178 D BtGatt.GattService: stopScan() - queue size =4
+12-24 22:46:07.701  1046  1316 D BtGatt.ScanManager: handling stopping scan  [ScanClient scanModeApp 2 scanModeUsed 2 [appScanStats com.google.uid.shared:10128]]
+12-24 22:46:07.701  1046  4374 D BtGatt.GattService: unregisterScanner() - scannerId=4
+12-24 22:46:07.702  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=4, status=0, action=0, availableSpace=0
+12-24 22:46:07.702  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:07.702  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=4, status=0, action=0, availableSpace=0
+12-24 22:46:07.702  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:07.702  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=4, status=0, action=0, availableSpace=0
+12-24 22:46:07.702  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:07.702  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=4, status=0, action=0, availableSpace=0
+12-24 22:46:07.702  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:07.702  1046  1255 D BtGatt.GattService: onScanFilterParamsConfigured() - clientIf=4, status=0, action=0, availableSpace=0
+12-24 22:46:07.702  1046  1255 D BtGatt.ScanManager: callback done for scannerId - 4 status - 0
+12-24 22:46:07.702  1046  1316 D BtGatt.ScanManager: configureRegularScanParams() - queue=3
+12-24 22:46:07.704  1046  4374 D BtGatt.GattService: registerScanner() - UUID=4fe00652-2c3a-4f7e-9af4-a5ef759a7164
+12-24 22:46:07.704  1046  1255 D BtGatt.GattService: onScannerRegistered() - UUID=4fe00652-2c3a-4f7e-9af4-a5ef759a7164, scannerId=4, status=0
+12-24 22:46:07.704  1046  4374 D BtGatt.GattService: start scan with filters
+12-24 22:46:07.706  1046  4374 D BtGatt.GattService: enforcePrivilegedPermissionIfNeeded([BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=224, mManufacturerData=[0, 0, 0], mManufacturerDataMask=[0, 0, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fef3-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000feaa-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fea0-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=76, mManufacturerData=[2, 21], mManufacturerDataMask=[-1, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null]])
+12-24 22:46:07.716  1046  4374 D BtGatt.ScanManager: startScan()  [ScanClient scanModeApp -1 scanModeUsed -1 [appScanStats com.google.uid.shared:10128]]
+12-24 22:46:07.716  1046  1316 D BtGatt.ScanManager: handling starting scan

@@ -1,0 +1,18 @@
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+List of devices attached
+emulator-5554	device
+emulator-5556	device
+
+Performing Streamed Install
+Success
+BluetoothShellCommand: Exec enable
+enable: Success
+Performing Streamed Install
+Success
+BluetoothShellCommand: Exec enable
+enable: Success
+try 1: sounding during 1, after leaving 0
+try 2: sounding during 1, after leaving 0
+try 3: sounding during 1, after leaving 0
+try 4: sounding during 1, after leaving 0
+try 5: sounding during 1, after leaving 0
