@@ -19,12 +19,13 @@ object Keys { var hold: ((Boolean) -> Unit)? = null }
 class MainActivity : ComponentActivity() {
     private var screen by mutableStateOf(Screen.HOME)
     private var tab = 0
+    private var sub = 0
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b); enableEdgeToEdge()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         intent.getStringExtra("screen")?.let { s -> screen = Screen.entries.firstOrNull { it.name.equals(s, true) } ?: Screen.HOME }
-        tab = intent.getIntExtra("tab", 0); Demo.on = intent.getBooleanExtra("demo", false); Demo.rehearse = intent.getBooleanExtra("rehearse", false)
+        tab = intent.getIntExtra("tab", 0); sub = intent.getIntExtra("sub", 0); Demo.on = intent.getBooleanExtra("demo", false); Demo.rehearse = intent.getBooleanExtra("rehearse", false)
         val prefs = Prefs(this)
         setContent {
             SpatialTheme {
@@ -45,6 +46,12 @@ class MainActivity : ComponentActivity() {
                         Screen.DRAW -> DrawScreen(prefs, tab, home) { screen = Screen.CAPTURES }
                         Screen.CAPTURES -> CapturesScreen(tab == 1, home)
                         Screen.SENSORS -> SensorsScreen(tab, home)
+                        Screen.PARTNER -> PartnerScreen(prefs, tab, home)
+                        Screen.MOVEMENT -> MovementScreen(prefs, tab, home)
+                        Screen.WALL -> WallScreen(prefs, tab, home)
+                        Screen.SPECTRUM -> SpectrumScreen(tab, home, sub)
+                        Screen.RADIO -> RadioScreen(prefs, tab, home)
+                        Screen.RADIOS -> RadiosScreen(home)
                         Screen.REPORT -> ReportScreen(home)
                     }
                 }

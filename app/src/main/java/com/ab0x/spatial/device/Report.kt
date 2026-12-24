@@ -17,6 +17,7 @@ object Report {
 
     fun build(c: Context): List<Group> = buildList {
         add(Group("Phone", listOf("Model" to "${Build.MANUFACTURER} ${Build.MODEL}", "Codename" to Build.DEVICE, "Chip" to if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL else Build.HARDWARE, "Android" to "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")))
+        add(Group("Radios", runCatching { RadioParts.list(c).map { it.name to "${it.band}. ${it.state}. ${it.can}" } }.getOrDefault(emptyList())))
         val cm = c.getSystemService(Context.CAMERA_SERVICE) as CameraManager
         val ids = runCatching { cm.cameraIdList.toList() }.getOrDefault(emptyList())
         val seen = LinkedHashSet<String>()

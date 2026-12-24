@@ -28,7 +28,7 @@ val LocalInk = staticCompositionLocalOf { Asphalt }
 
 enum class Paint(private val onDark: Long, private val onLight: Long) {
     PINK(0xFFFF5C93, 0xFFC01A57), RED(0xFFFF5A47, 0xFFBE2516), ORANGE(0xFFFF8A33, 0xFFAD4A00),
-    YELLOW(0xFFF7CB15, 0xFF7D6000), BLUE(0xFF4DAEFF, 0xFF0A62B0), GREEN(0xFF46CC82, 0xFF117340);
+    YELLOW(0xFFF7CB15, 0xFF7D6000), BLUE(0xFF4DAEFF, 0xFF0A62B0), GREEN(0xFF46CC82, 0xFF117340), PURPLE(0xFFB49AFF, 0xFF5F3DB5);
 
     val color: Color @Composable @ReadOnlyComposable get() = Color(if (LocalInk.current.dark) onDark else onLight)
     val raw get() = onDark.toInt()

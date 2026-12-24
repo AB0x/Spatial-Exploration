@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs: { all: { description: 'Photograph every screen, 1 for yes', default: '1' } }
 
 permissions:
   contents: write
@@ -41,7 +42,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", ALL: "${{ github.event.inputs.all }}" }
         with:
           api-level: 34
           target: google_apis
@@ -57,6 +58,7 @@ jobs:
   track:
     # Real motion tracking in the emulator's virtual room. Informational: it never blocks a release.
     needs: build
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     continue-on-error: true
     strategy: { fail-fast: false, matrix: { api: [33] } }
@@ -86,6 +88,7 @@ jobs:
         run: bash ci/keep.sh ar${{ matrix.api }} shots
   release:
     needs: look
+    if: ${{ !contains(github.event.head_commit.message, '[check]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

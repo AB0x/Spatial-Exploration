@@ -30,7 +30,7 @@ import kotlin.math.*
 private const val DRILL = "Never use this to decide a spot is safe to drill. It cannot see copper, plastic pipe or wires without current. Use a proper detector and isolate the circuit."
 
 @Composable
-private fun rememberMagnet(): Triple<Stream, MagnetEngine, Long> {
+fun rememberMagnet(): Triple<Stream, MagnetEngine, Long> {
     val c = LocalContext.current; val sm = Hub.manager(c)
     val s = remember { sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED) ?: sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) }
     val mag = rememberStream(s, Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED, SensorManager.SENSOR_DELAY_FASTEST); val rot = rememberStream(Sensor.TYPE_GAME_ROTATION_VECTOR)

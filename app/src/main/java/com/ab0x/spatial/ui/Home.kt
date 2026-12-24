@@ -31,6 +31,12 @@ enum class Screen(val title: String, val paint: Paint, val does: String, val use
     METAL("Metal finder", Paint.RED, "Steel in walls: where it is and roughly how deep", "Magnetometer, gyroscope"),
     WIRE("Live wire", Paint.RED, "Hum from wires carrying current, with amps and watts", "Magnetometer at full speed"),
     MATERIAL("Material", Paint.RED, "Knock on it and compare with samples you have taught", "Microphone, magnetometer"),
+    PARTNER("Find a partner", Paint.PURPLE, "Points to another phone running this app: left or right, and how many metres", "Bluetooth, Wi-Fi, sound, compass"),
+    MOVEMENT("Movement", Paint.PURPLE, "Notices a person moving, by sound echo or ripples in Bluetooth", "Speaker, microphone, Bluetooth"),
+    WALL("Behind the wall", Paint.PURPLE, "Maps what blocks radio and what bends the magnetic field, cell by cell", "Bluetooth, Wi-Fi, magnetometer"),
+    SPECTRUM("Spectrum", Paint.PURPLE, "Every transmitter this phone can hear now, by frequency", "Wi-Fi, Bluetooth, cellular, satellites, microphone"),
+    RADIO("Software radio", Paint.PURPLE, "Tune in, see and listen, from the microphone or a USB receiver", "Microphone, USB port"),
+    RADIOS("Radios in this phone", Paint.PURPLE, "Each communication part, its frequency and what it can do", "All"),
     DRAW("Air drawing", Paint.GREEN, "Hold the phone like a pen and draw in space", "Camera, motion"),
     CAPTURES("My captures", Paint.GREEN, "View, clean up, measure and export", ""),
     SENSORS("Live sensors", Paint.YELLOW, "Every sensor in this phone, streaming", "All"),
@@ -60,6 +66,7 @@ fun Home(go: (Screen) -> Unit) = Column(Modifier.fillMaxSize().background(ink.gr
     }
     group("Measure", listOf(Screen.DISTANCE, Screen.ALTITUDE, Screen.TEMPERATURE))
     group("Find", listOf(Screen.METAL, Screen.WIRE, Screen.MATERIAL))
+    group("Signals", listOf(Screen.PARTNER, Screen.MOVEMENT, Screen.WALL, Screen.SPECTRUM, Screen.RADIO, Screen.RADIOS))
     group("Make", listOf(Screen.MAP, Screen.DRAW, Screen.CAPTURES))
     group("Look inside", listOf(Screen.SENSORS, Screen.REPORT))
     Pad(top = 26.dp) {

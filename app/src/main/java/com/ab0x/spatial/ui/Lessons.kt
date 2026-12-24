@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.*
 
 class LessonText(val art: Art, val idea: String, val steps: List<String>, val science: List<Pair<String, String>>, val formulas: List<Pair<String, String>>, val limits: List<String>)
-enum class Art { PULSE, AIR, HEAT, FIELD, WIRE, KNOCK, MAP, PEN }
+enum class Art { PULSE, AIR, HEAT, FIELD, WIRE, KNOCK, MAP, PEN, DIAL, ECHO, BEAM, SHADOW, MIXER }
 
 @Composable
 fun Lesson(l: LessonText, paint: Paint) = Pad {
@@ -33,11 +33,11 @@ fun Lesson(l: LessonText, paint: Paint) = Pad {
 @Composable
 private fun Picture(a: Art, c: Color) {
     val t by rememberInfiniteTransition(label = "art").animateFloat(0f, 1f, infiniteRepeatable(tween(if (a == Art.PULSE) 2600 else 5200, easing = LinearEasing)), label = "t"); val k = ink; val tm = rememberTextMeasurer()
-    Canvas(Modifier.fillMaxWidth().padding(top = 18.dp).height(190.dp).clip(RoundedCornerShape(8.dp)).background(k.slab)) { when (a) { Art.PULSE -> pulse(t, c, k, tm); Art.AIR -> air(t, c, k, tm); Art.HEAT -> heat(t, c, k, tm); Art.FIELD -> field(t, c, k, tm); Art.WIRE -> wire(t, c, k, tm); Art.KNOCK -> knock(t, c, k, tm); Art.MAP -> map(t, c, k, tm); Art.PEN -> pen(t, c, k, tm) } }
+    Canvas(Modifier.fillMaxWidth().padding(top = 18.dp).height(190.dp).clip(RoundedCornerShape(8.dp)).background(k.slab)) { when (a) { Art.PULSE -> pulse(t, c, k, tm); Art.AIR -> air(t, c, k, tm); Art.HEAT -> heat(t, c, k, tm); Art.FIELD -> field(t, c, k, tm); Art.WIRE -> wire(t, c, k, tm); Art.KNOCK -> knock(t, c, k, tm); Art.MAP -> map(t, c, k, tm); Art.PEN -> pen(t, c, k, tm); Art.DIAL -> dial(t, c, k, tm); Art.ECHO -> echo(t, c, k, tm); Art.BEAM -> beam(t, c, k, tm); Art.SHADOW -> shadow(t, c, k, tm); Art.MIXER -> mixer(t, c, k, tm) } }
 }
 
-private fun DrawScope.word(tm: TextMeasurer, s: String, x: Float, y: Float, c: Color, mid: Boolean = false) { val g = tm.measure(s, T.tick.copy(color = c)); drawText(g, topLeft = Offset(if (mid) x - g.size.width / 2 else x, y)) }
-private fun DrawScope.phone(x: Float, y: Float, w: Float, h: Float, k: Ink) { drawRoundRect(k.raised, Offset(x, y), Size(w, h), CornerRadius(w * .16f)); drawRoundRect(k.text, Offset(x, y), Size(w, h), CornerRadius(w * .16f), style = Stroke(2.dp.toPx())) }
+internal fun DrawScope.word(tm: TextMeasurer, s: String, x: Float, y: Float, c: Color, mid: Boolean = false) { val g = tm.measure(s, T.tick.copy(color = c)); drawText(g, topLeft = Offset(if (mid) x - g.size.width / 2 else x, y)) }
+internal fun DrawScope.phone(x: Float, y: Float, w: Float, h: Float, k: Ink) { drawRoundRect(k.raised, Offset(x, y), Size(w, h), CornerRadius(w * .16f)); drawRoundRect(k.text, Offset(x, y), Size(w, h), CornerRadius(w * .16f), style = Stroke(2.dp.toPx())) }
 
 private fun DrawScope.pulse(t: Float, c: Color, k: Ink, tm: TextMeasurer) {
     val y = size.height * .42f; val x0 = 62.dp.toPx(); val x1 = size.width - 46.dp.toPx(); phone(34.dp.toPx(), y - 46.dp.toPx(), 18.dp.toPx(), 92.dp.toPx(), k); drawRect(k.line, Offset(x1, 18.dp.toPx()), Size(14.dp.toPx(), size.height * .62f))
