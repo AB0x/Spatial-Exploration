@@ -46,7 +46,7 @@ fun MovementScreen(prefs: Prefs, start: Int, back: () -> Unit) {
         if (on && way == 1 && !Demo.on) { ear.onBlue = { id, rssi, ns -> stir.add(id, ns / 1e9, rssi.toDouble()) }; ear.start(setOf(Kind.BLUETOOTH)) }
         my.mic?.let { m -> Thread { Thread.sleep(1500); if (!my.over) micBad = m.failed }.start() }
     }, stop = { run.now?.end(); run.now = null; ear.stop(); ear.onBlue = null })
-    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { if (!Demo.on) on = false }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_PAUSE) { if (!Demo.on) on = false }
     LaunchedEffect(on, way) { while (on) { if (way == 0) { sonar.pending?.let { e -> sonar.pending = null; sonar.echo = e; val f = FloatArray(e.slice.size) { e.slice[it].toFloat() }; sonar.fall.add(f, -88f, -38f); level = e.strength; if (sonar.doppler.ready) note(e.moving, e.strength) }; delay(30) }
         else { level = if (Demo.on) .35 + max(0.0, 1.8 * sin(System.currentTimeMillis() / 2600.0)) else stir.level(android.os.SystemClock.elapsedRealtimeNanos() / 1e9); note(level > 1, level); delay(120) } } }
     LaunchedEffect(learnLeft > 0) { if (learnLeft > 0) { stir.startLearning(); while (learnLeft > 0) { delay(1000); learnLeft-- }; stir.stopLearning() } }

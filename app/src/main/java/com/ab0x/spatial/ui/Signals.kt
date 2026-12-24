@@ -44,13 +44,14 @@ fun Gate(perms: List<String>, why: String, paint: Paint, must: List<String> = pe
     }
 }
 
-/** Runs something only while the screen is really in front of the person: it stops when the app is left and resumes on return. */
+/** Runs something only while the screen is really in front of the person: it stops the moment the app is left and resumes on return.
+ *  Pause is used rather than stop, which Android may deliver seconds late. */
 @Composable
 fun WhileShown(vararg keys: Any?, start: () -> Unit, stop: () -> Unit) {
     val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     DisposableEffect(owner, *keys) {
         var up = false
-        val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_START && !up) { up = true; start() } else if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP && up) { up = false; stop() } }
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME && !up) { up = true; start() } else if (e == androidx.lifecycle.Lifecycle.Event.ON_PAUSE && up) { up = false; stop() } }
         owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o); if (up) stop() }
     }
 }
