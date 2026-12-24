@@ -1,0 +1,25 @@
+e: file:///home/runner/work/Spatial-Exploration/Spatial-Exploration/app/src/main/java/com/ab0x/spatial/device/Sdr.kt:26:32 Platform declaration clash: The following declarations have the same JVM signature (setGain(Ljava/lang/Integer;)V):
+    fun `<set-gain>`(`<set-?>`: Int?): Unit defined in com.ab0x.spatial.device.SdrEngine
+    fun setGain(g: Int?): Unit defined in com.ab0x.spatial.device.SdrEngine
+e: file:///home/runner/work/Spatial-Exploration/Spatial-Exploration/app/src/main/java/com/ab0x/spatial/device/Sdr.kt:26:65 Platform declaration clash: The following declarations have the same JVM signature (setPpm(I)V):
+    fun `<set-ppm>`(`<set-?>`: Int): Unit defined in com.ab0x.spatial.device.SdrEngine
+    fun setPpm(v: Int): Unit defined in com.ab0x.spatial.device.SdrEngine
+e: file:///home/runner/work/Spatial-Exploration/Spatial-Exploration/app/src/main/java/com/ab0x/spatial/device/Sdr.kt:31:5 Platform declaration clash: The following declarations have the same JVM signature (setGain(Ljava/lang/Integer;)V):
+    fun `<set-gain>`(`<set-?>`: Int?): Unit defined in com.ab0x.spatial.device.SdrEngine
+    fun setGain(g: Int?): Unit defined in com.ab0x.spatial.device.SdrEngine
+e: file:///home/runner/work/Spatial-Exploration/Spatial-Exploration/app/src/main/java/com/ab0x/spatial/device/Sdr.kt:32:5 Platform declaration clash: The following declarations have the same JVM signature (setPpm(I)V):
+    fun `<set-ppm>`(`<set-?>`: Int): Unit defined in com.ab0x.spatial.device.SdrEngine
+    fun setPpm(v: Int): Unit defined in com.ab0x.spatial.device.SdrEngine
+
+> Task :app:compileReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798146748343.json
+
+FAILURE: Build failed with an exception.
+--
+* What went wrong:
+Execution failed for task ':app:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+--
+BUILD FAILED in 51s
+36 actionable tasks: 36 executed
