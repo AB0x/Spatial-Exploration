@@ -1,0 +1,600 @@
+  4267  4286 I native  : device_profile_database_helpers.cc:576] Found nothing for 3GRQyU
+  4267  4286 I native  : device_profile_database_helpers.cc:576] Found nothing for sdk_gphone64_x86_64/generic_emulator
+  4267  4286 I native  : device_profile_database_helpers.cc:522] Device profile for google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys: PXYWXk
+  4201  4201 I third_party/arcore/ar/core/android/sdk/session_create.cc: Entering ArSession_createWithFeaturesAndTrace
+  4201  4201 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: SDK build name: 1.47
+  4201  4201 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: APK version code: 263130293
+  4201  4201 I third_party/arcore/ar/core/android/sdk/session_create.cc: Dynamite load ok.
+  4201  4201 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Attempting to load native library arcore_c from package com.google.ar.core
+  4201  4201 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Dynamite::LoadNativeRemoteLibrary handle=7338824888436384761
+  4201  4201 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore SDK: dynamite number_of_symbols_loaded=317
+  4201  4201 I native  : session_create_implementation.cc:273] Entering createImplementationWithFeaturesAndSettings. ARCore SDK version: [1.47.242590000].
+  4201  4201 I native  : session_create_implementation.cc:231] AugmentedRegion downsample mode from Phenotype: false
+  4201  4315 V third_party/redwood/infrastructure/jni_common/jni_helper.cc: JniHelper: attached thread (Called from line 371).
+  4267  4302 I native  : device_profile_database_helpers.cc:576] Found nothing for 3GRQyU
+  4267  4302 I native  : device_profile_database_helpers.cc:576] Found nothing for sdk_gphone64_x86_64/generic_emulator
+  4267  4302 I native  : device_profile_database_helpers.cc:522] Device profile for google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys: PXYWXk
+  4267  4302 W native  : helpers.cc:4698] Defaulting to persistent calibration file.
+  4267  4302 W native  : helpers.cc:4675] Property calibration_cad is not defined.
+  4267  4302 E native  : device_provider.cc:3486] Could not identify device type from build fingerprint 'google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys'.
+  4201  4201 I native  : session_create_implementation_shared.cc:2623] Settings.camera_stack_option is not specified
+  4201  4201 I native  : session_create_implementation_shared.cc:2696] Datasource will be created with camera_stack_option = kUnifiedMono
+  4201  4201 I native  : android_camera.cc:185] [Live DS] Camera start operation timeout set to 4000 ms.
+  4201  4201 I native  : android_camera.cc:2061] [Live DS] Initializing camera manager.
+  4201  4201 I native  : android_camera.cc:2098] [Live DS] Camera manager initialized successfully with 1 cameras.
+  4201  4201 W native  : device_profile_utils.cc:678] Camera specified in device profile is not available: "1"; removing from profile and extrinsics.
+  4201  4201 I native  : session_create_implementation_shared.cc:2709] ARCore Feature Additional Cameras and FOV enabled
+  4201  4201 I native  : android_camera.cc:837] [Live DS] [Camera=0; State=CLOSED] Reset cleanly got to CLOSED state.
+  4201  4201 I native  : session_create_implementation_shared.cc:2900] Persistent online recalibration is enabled by Phenotype.
+  4201  4201 I native  : online_calibration_manager.cc:96] OnlineCalibrationManager: Could not open /data/user/0/com.ab0x.spatial/cache/arcore-online-recalibration for reading.
+  4201  4201 I native  : session_create_implementation_shared.cc:1354] semantic_segmentation enabled
+  4201  4201 I native  : session_create_implementation_shared.cc:1509] ARCore feature image_single_close_after_native_handoff is: false
+  4201  4201 I native  : session_create_implementation_shared.cc:1665] ARCore feature image_prevent_callback_during_stop is: = false
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Accelerometer, type: 1
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope, type: 4
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor, type: 2
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Orientation sensor, type: 3
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Ambient Temperature sensor, type: 13
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Proximity sensor, type: 8
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Light sensor, type: 5
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Pressure sensor, type: 6
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Humidity sensor, type: 12
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope (uncalibrated), type: 16
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Accelerometer Uncalibrated, type: 35
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Game Rotation Vector Sensor, type: 15
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: GeoMag Rotation Vector Sensor, type: 20
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Gravity Sensor, type: 9
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Linear Acceleration Sensor, type: 10
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Rotation Vector Sensor, type: 11
+  4201  4201 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Orientation Sensor, type: 3
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Gyroscope of type 4 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:304] [Live DS] Using calibrated gyroscope:Goldfish 3-axis Gyroscope as the preferred gyroscope.
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Accelerometer Uncalibrated of type 35 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:332] [Live DS] Using uncalibrated accelerometer:Goldfish 3-axis Accelerometer Uncalibrated as the preferred accelerometer.
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor (uncalibrated) of type 14 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:378] [Live DS] Uncalibrated magnetometer available.
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor of type 2 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:386] [Live DS] Calibrated magnetometer available.
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Light sensor of type 5 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_LIGHT
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Pressure sensor of type 6 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PRESSURE
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Proximity sensor of type 8 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PROXIMITY
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Gravity Sensor of type 9 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GRAVITY
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Rotation Vector Sensor of type 11 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_ROTATION_VECTOR
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Game Rotation Vector Sensor of type 15 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GAME_ROTATION_VECTOR
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor GeoMag Rotation Vector Sensor of type 20 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GEOMAGNETIC_ROTATION_VECTOR
+  4201  4201 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_STEP_DETECTOR
+  4201  4201 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_HINGE_ANGLE
+  4201  4201 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Ambient Temperature sensor of type 13 as preferred sensor.
+  4201  4201 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_AMBIENT_TEMPERATURE
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Accelerometer, type: 1, handle: 0, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope, type: 4, handle: 1, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor, type: 2, handle: 2, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Orientation sensor, type: 3, handle: 3, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Ambient Temperature sensor, type: 13, handle: 4, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Proximity sensor, type: 8, handle: 5, isWakeUp: true
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Light sensor, type: 5, handle: 6, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Pressure sensor, type: 6, handle: 7, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Humidity sensor, type: 12, handle: 8, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14, handle: 9, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope (uncalibrated), type: 16, handle: 10, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Accelerometer Uncalibrated, type: 35, handle: 17, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Game Rotation Vector Sensor, type: 15, handle: 1600610674, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: GeoMag Rotation Vector Sensor, type: 20, handle: 1600611695, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Gravity Sensor, type: 9, handle: 1600615030, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Linear Acceleration Sensor, type: 10, handle: 1600940398, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Rotation Vector Sensor, type: 11, handle: 1601335158, isWakeUp: false
+  4201  4201 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Orientation Sensor, type: 3, handle: 1601794162, isWakeUp: false
+  4201  4201 I native  : sensor_ndk_wrapper.cc:311] [XR Sensors] RegisterForDeathNotification called
+  4201  4201 I native  : android_platform_checks.cc:206] IsZeroRotationLandscape = false
+  4201  4201 I native  : app_version_util.cc:51] Package name: com.google.ar.core App version: 1.58.263130293
+  4201  4201 I native  : logger.h:29] DataSourceMetrics: CamerasInit: 821ns
+  4201  4201 I native  : session_create_implementation_shared.cc:1796] CPU Image enable frame delay to compensate delay: true
+  4201  4201 I native  : deep_io.cc:106] Load deepIO config: deepio_v5_pb.uncompressed
+  4201  4201 I native  : deep_io.cc:118] Load TFLite model: deepio_v5_tflite.uncompressed
+  4201  4201 I native  : session_create_implementation_shared.cc:1023] DeepIO release instantiated successfully.
+  4201  4201 I native  : inertial_estimator.cc:102] DeepIO model id: 5
+  4201  4201 W native  : motion_tracking_calibration_config.cc:513] Using default camera pinhole intrinsic covariance for camera stream id: {0;0}
+  4201  4201 I native  : feature_matcher_and_filter.cc:328] Enabled the robustification to large-sized and fast-moving objects on this mono-camera device.
+  4201  4201 I native  : visual_inertial_wls.cc:284] [M] Initializing VisualInertialWLS with viwls_config_.enable_loop_closure: true
+  4201  4201 I native  : visual_inertial_wls.cc:288] [M] Initializing VisualInertialWLS with viwls_config_.run_pgo_before_bundle_adjustment: false
+  4201  4201 I native  : pose_confidence_estimator.cc:231] Pose confidence model loaded successfully
+  4201  4201 I native  : bundle_adjustment_initializer.cc:121] [SSBA Initialization] SSBA initialization uses imu preintegration error with shared bias term.
+  4201  4201 I native  : bundle_adjustment_initializer.cc:123] [SSBA Initialization] SSBA initialization uses Ceres and uses double as Scalar.
+  4201  4201 I native  : outlier_detector.h:31] [Travel] OutlierDetector initialized with: Dim=3, alpha=1e-12, threshold=58.9198
+  4201  4201 I native  : fused_pose_provider.cc:144] FusedPoseProvider config.max_alignment_transforms: 4 config.reset_world_if_no_vio: true config.reset_world_for_recovery_from_inertial_fallback: true
+  4201  4201 I native  : planar_target_tracking_manager.h:120] Config of PlanarTargetTrackingManager:
+  4201  4201 I native  : -pose_refinement_with_detection_interval_ns: 0
+  4201  4201 I native  : -min_interval_between_detections_ns: 500000000
+  4201  4201 I native  : -filter_parallax: false
+  4201  4201 I native  : -filter_result: true
+  4201  4201 I native  : -multiple_targets: true
+  4201  4201 I native  : -mini_detection: true
+  4201  4201 I native  : -tracking_mode: 1
+  4201  4201 I native  : planar_target_tracking_manager.h:131] -camera_stream_id: {0;0}
+  4201  4201 I native  : session_create_implementation.cc:464] ARCore feature image_prevent_callback_during_stop 2 is: = false
+  4201  4201 I native  : camera_config_manager.cc:726] UpdateBugFixes on CameraConfigManager is unimplemented!
+  4201  4201 I third_party/arcore/ar/core/android/sdk/arimage_jni.cc: Loading AImage symbols
+  4201  4201 I native  : session.cc:649] New session config:
+  4201  4201 I native  : ArConfig
+  4201  4201 I native  :  augmented_face_mode:           AR_AUGMENTED_FACE_MODE_DISABLED
+  4201  4201 I native  :  augmented_image_database:      <null>
+  4201  4201 I native  :  cloud_anchor_mode:             AR_CLOUD_ANCHOR_MODE_DISABLED
+  4201  4201 I native  :  depth_mode:                    AR_DEPTH_MODE_DISABLED
+  4201  4201 I native  :  semantic_mode:                AR_SEMANTIC_MODE_DISABLED
+  4201  4201 I native  :  focus_mode:                    AR_FOCUS_MODE_AUTO
+  4201  4201 I native  :  exposure_mode:                 AR_EXPOSURE_MODE_AUTO
+  4201  4201 I native  :  white_balance_mode:            AR_WHITE_BALANCE_MODE_AUTO
+  4201  4201 I native  :  geospatial_mode:               AR_GEOSPATIAL_MODE_DISABLED
+  4201  4201 I native  :  instant_placement_mode:        AR_INSTANT_PLACEMENT_MODE_DISABLED
+  4201  4201 I native  :  light_estimation_mode:         AR_LIGHT_ESTIMATION_MODE_DISABLED
+  4201  4201 I native  :  plane_finding_mode:            AR_PLANE_FINDING_MODE_HORIZONTAL_AND_VERTICAL
+  4201  4201 I native  :  update_mode:                   AR_UPDATE_MODE_LATEST_CAMERA_IMAGE
+  4201  4201 I native  : session.cc:642] Session::CheckAndWriteCurrentConfig returning OK.
+  4201  4201 I native  : session.cc:1339] Entering Session::Resume.
+  4201  4201 I native  : camera_config_manager.cc:726] UpdateBugFixes on CameraConfigManager is unimplemented!
+  4201  4201 I native  : session.cc:3713] Update Frame Delay to 0 frames.
+  4201  4393 I native  : standard_event_provider.cc:61] ALooper_pollOnce starting with timeout: -1
+  4201  4201 I native  : android_sensors.cc:600] [Live DS] ReconfigureAfterDynamicSensorsUpdate called
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Game Rotation Vector Sensor [type 15, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : direct_channel_provider.cc:186] [Live DS] SetSleepDuration called with duration: inf
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Accelerometer Uncalibrated [type 1, ordinal 0] en=true, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:205] [Live DS] ShouldEnableDirectBuffer returns: false for sensor: Goldfish 3-axis Accelerometer Uncalibrated, is_direct_buffer_supported: true, use_direct_buffer: false, desired_report_delay: 5ms, min_de
+  4201  4201 I native  : standard_event_provider.cc:174] AddSensor: sensor=Goldfish 3-axis Accelerometer Uncalibrated, ordinal=0, enabled=false, param_changed=true, desired_period=5000 us
+  4201  4201 I native  : sensor_ndk_wrapper.cc:143] [XR Sensors] EnableSensor called for: Goldfish 3-axis Accelerometer Uncalibrated
+  4201  4393 I native  : standard_event_provider.cc:67] ALooper_pollOnce finished with result: 3
+  4201  4201 I native  : standard_event_provider.cc:287] [Live DS] SetPollTimeout called with timeout: 5ms
+  4201  4201 I native  : direct_channel_provider.cc:186] [Live DS] SetSleepDuration called with duration: inf
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Gravity Sensor [type 9, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : direct_channel_provider.cc:186] [Live DS] SetSleepDuration called with duration: inf
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Pressure sensor [type 6, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Magnetic field sensor (uncalibrated) [type 14, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Gyroscope [type 16, ordinal 0] en=true, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:205] [Live DS] ShouldEnableDirectBuffer returns: false for sensor: Goldfish 3-axis Gyroscope, is_direct_buffer_supported: true, use_direct_buffer: false, desired_report_delay: 5ms, min_delay: 10ms, highes
+  4201  4201 I native  : standard_event_provider.cc:174] AddSensor: sensor=Goldfish 3-axis Gyroscope, ordinal=0, enabled=false, param_changed=true, desired_period=5000 us
+  4201  4201 I native  : sensor_ndk_wrapper.cc:143] [XR Sensors] EnableSensor called for: Goldfish 3-axis Gyroscope
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Ambient Temperature sensor [type 13, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Proximity sensor [type 8, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Light sensor [type 5, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Rotation Vector Sensor [type 11, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Magnetic field sensor [type 2, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  4201  4201 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: GeoMag Rotation Vector Sensor [type 20, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  4201  4201 I native  : logger.h:29] DataSourceMetrics: kStartImageSubSystem: 11.343877ms
+  4201  4201 I native  : session.cc:1527] Session::ResumeWithAnalytics returning OK.
+  4201  4393 I native  : standard_event_provider.cc:123] Read 1 events for ordinal 0
+  4201  4393 I native  : android_sensors.cc:380] OnRawSensorEvent: type=35, handle=17, ordinal=0
+  4201  4393 E native  : android_data_source.cc:734] [Live DS] Callback list for SENSOR_TYPE_ACCELEROMETER at ordinal 0 not found.
+  4201  4393 I native  : logging_helper.h:101] [Live DS] [Sensor][SENSOR_TYPE_ACCELEROMETER_0] Accumulative count: 2
+  4201  4393 I native  : pose_manager.cc:461] First IMU measurement processed, timestamp: 69290504000 is_tracking: false
+  4201  4393 I native  : logging_helper.h:101] [Live DS] [Sensor][SENSOR_TYPE_GYROSCOPE_UNCALIBRATED_0] Accumulative count: 2
+  4201  4393 I native  : input_synchronizer.cc:92] [InputSynchronizer] Received first IMU sample at timestamp: 69295504000
+  4201  4393 I native  : logging_helper.h:101] [Live DS] [Sensor][SENSOR_TYPE_ACCELEROMETER_0] Accumulative count: 102
+  4201  4393 I native  : logging_helper.h:101] [Live DS] [Sensor][SENSOR_TYPE_GYROSCOPE_UNCALIBRATED_0] Accumulative count: 102
+  4201  4391 I native  : logger.h:29] DataSourceMetrics: kFirstGlCallback: 1.913951939s
+  4201  4511 I native  : timebase_helpers.cc:184] Timebase offset initialized to 0
+  4201  4511 I native  : logger.h:29] DataSourceMetrics: kFirstImageCallback: 2.212310376s
+  4201  4380 W native  : critical_event_logging.cc:312]                    [CELog Instant] [FEATURE_DSP_RANSAC_INLIER_INSUFFICIENT] [1798150375_646524] Feature RANSAC inlier is less than threshold (0/20).
+  4201  4380 I native  : input_synchronizer.cc:38] [InputSynchronizer] Received first frame sample at timestamp: 71279504000
+  4201  4371 I native  : vio_estimator.cc:1464] [VioEstimator] [PauseResume] HandleInitializationStage with feature tracks at timestamp: 71279504000 ns.
+  4201  4371 E native  : critical_event_logging.cc:312]                    [CELog Instant] [VIO_OUTPUT_NOT_TRACKING] [1798150375_646877] VIO Tracking state is not tracking.
+  4201  4366 I native  : pose_manager.cc:526] [PoseManager] First VIO state received after device loading. TrackingSource: Inertial TrackingState: NotTracking
+  4201  4381 I native  : data_manager.cc:1319] [M] VisualInertialState is kNotTracking. Wait.
+  4201  4393 I native  : logging_helper.h:101] [Live DS] [Sensor][SENSOR_TYPE_ACCELEROMETER_0] Accumulative count: 205
+  4201  4393 I native  : logging_helper.h:101] [Live DS] [Sensor][SENSOR_TYPE_GYROSCOPE_UNCALIBRATED_0] Accumulative count: 205
+  4201  4511 I native  : logging_helper.h:101] [Live DS] [Camera][0] Accumulative count: 2
+  4201  4371 I native  : vio_estimator.cc:1464] [VioEstimator] [PauseResume] HandleInitializationStage with feature tracks at timestamp: 71499504000 ns.
+  4201  4381 I native  : data_manager.cc:1319] [M] VisualInertialState is kNotTracking. Wait.
+  4201  4381 W native  : data_manager.cc:1219] [M] Gap between data timestamps is larger than expected: 0.22 > 0.2 seconds!
+  4201  4511 I native  : logging_helper.h:101] [Live DS] [Camera][0] Accumulative count: 5
+  4201  4380 E native  : jni_helper.cc:110] Attempt to get JNIEnv* on thread not attached to JVM
+  4201  4371 W native  : vio_initializer.cc:645] [VioInitializer] Dropped initialization window due to skip in data. Frame gap:1180ms > 400ms
+  4201  4371 I native  : vio_estimator.cc:1464] [VioEstimator] [PauseResume] HandleInitializationStage with feature tracks at timestamp: 72679504000 ns.
+  4201  4381 I native  : data_manager.cc:1319] [M] VisualInertialState is kNotTracking. Wait.
+  4201  4381 W native  : data_manager.cc:1219] [M] Gap between data timestamps is larger than expected: 1.18 > 0.2 seconds!
+  4267  4603 I native  : device_profile_database_helpers.cc:576] Found nothing for 3GRQyU
+  4267  4603 I native  : device_profile_database_helpers.cc:576] Found nothing for sdk_gphone64_x86_64/generic_emulator
+  4267  4603 I native  : device_profile_database_helpers.cc:522] Device profile for google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys: PXYWXk
+  4201  4201 I native  : session.cc:1339] Entering Session::Resume.
+  4201  4201 I native  : session.cc:1473] Session::ResumeWithAnalytics returning OK.
+  4201  4371 W native  : vio_initializer.cc:645] [VioInitializer] Dropped initialization window due to skip in data. Frame gap:440ms > 400ms
+  4201  4381 W native  : data_manager.cc:1219] [M] Gap between data timestamps is larger than expected: 0.44 > 0.2 seconds!
+  4201  4393 I native  : standard_event_provider.cc:67] ALooper_pollOnce finished with result: -3
+  4201  4393 I native  : standard_event_provider.cc:61] ALooper_pollOnce starting with timeout: 5
+  4201  4511 I native  : logging_helper.h:101] [Live DS] [Camera][0] Accumulative count: 12
+  4201  4393 I native  : standard_event_provider.cc:123] Read 1 events for ordinal 0
+  4201  4393 I native  : android_sensors.cc:380] OnRawSensorEvent: type=35, handle=17, ordinal=0
+  4201  4393 E native  : android_data_source.cc:734] [Live DS] Callback list for SENSOR_TYPE_ACCELEROMETER at ordinal 0 not found.
+  4201  4511 I native  : camera_timestamp_corrector.cc:276] IMU-camera rough initial offset for camera 0 initialized to 73906976446
+  4201  4639 I native  : session.cc:3713] Update Frame Delay to 0 frames.
+  4201  4639 W native  : view_manager_utils.cc:133] Display geometry has an invalid width: 0
+  4201  4393 E native  : data_synchronizer.cc:114] [DataSynchronizer] IMU buffer beyond maximum size: 500 vs 500.  Removing the first 1 element(s).
+  4201  4393 E native  : data_synchronizer.cc:142] IMU buffer beyond maximum size: 500 vs 500.  Removing the first 1 element(s).
+  4201  4393 E native  : data_synchronizer.cc:114] [DataSynchronizer] IMU buffer beyond maximum size: 500 vs 500.  Removing the first 1 element(s).
+  4201  4393 E native  : data_synchronizer.cc:142] IMU buffer beyond maximum size: 500 vs 500.  Removing the first 1 element(s).
+  4201  4393 I native  : standard_event_provider.cc:61] ALooper_pollOnce starting with timeout: 5
+  4201  4393 I native  : standard_event_provider.cc:67] ALooper_pollOnce finished with result: 3
+  4201  4393 I native  : standard_event_provider.cc:123] Read 1 events for ordinal 0
+  4201  4393 I native  : android_sensors.cc:380] OnRawSensorEvent: type=35, handle=17, ordinal=0
+  4201  4393 E native  : android_data_source.cc:734] [Live DS] Callback list for SENSOR_TYPE_ACCELEROMETER at ordinal 0 not found.
+  4201  4393 E native  : data_synchronizer.cc:114] [DataSynchronizer] IMU buffer beyond maximum size: 500 vs 500.  Removing the first 1 element(s).
+  4201  4393 E native  : data_synchronizer.cc:142] IMU buffer beyond maximum size: 500 vs 500.  Removing the first 1 element(s).
+  4201  4393 I native  : standard_event_provider.cc:67] ALooper_pollOnce finished with result: 3
+  4201  4393 I native  : standard_event_provider.cc:61] ALooper_pollOnce starting with timeout: 5
+  4201  4393 E native  : input_synchronizer.cc:110] IMU buffer overflow size: 2000. Last visual features at: 0 ns. Last imu at: 93310504000 ns.
+  4201  4393 E native  : input_synchronizer.cc:110] IMU buffer overflow size: 2000. Last visual features at: 0 ns. Last imu at: 94310504000 ns.
+  4201  4393 E native  : input_synchronizer.cc:110] IMU buffer overflow size: 2000. Last visual features at: 0 ns. Last imu at: 95320504000 ns.
+  5559  5559 I third_party/arcore/ar/core/android/sdk/session_create.cc: Entering ArSession_createWithFeaturesAndTrace
+  5559  5559 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: SDK build name: 1.47
+  5559  5559 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: APK version code: 263130293
+  5559  5559 I third_party/arcore/ar/core/android/sdk/session_create.cc: Dynamite load ok.
+  5559  5559 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Attempting to load native library arcore_c from package com.google.ar.core
+  5559  5559 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Dynamite::LoadNativeRemoteLibrary handle=-6688485909915265313
+  5559  5559 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore SDK: dynamite number_of_symbols_loaded=317
+  5559  5559 I native  : session_create_implementation.cc:273] Entering createImplementationWithFeaturesAndSettings. ARCore SDK version: [1.47.242590000].
+  5559  5559 I native  : session_create_implementation.cc:231] AugmentedRegion downsample mode from Phenotype: false
+  5559  5608 V third_party/redwood/infrastructure/jni_common/jni_helper.cc: JniHelper: attached thread (Called from line 371).
+  4267  4302 W native  : helpers.cc:4698] Defaulting to persistent calibration file.
+  4267  4302 W native  : helpers.cc:4675] Property calibration_cad is not defined.
+  5559  5559 I native  : session_create_implementation_shared.cc:2623] Settings.camera_stack_option is not specified
+  5559  5559 I native  : session_create_implementation_shared.cc:2696] Datasource will be created with camera_stack_option = kUnifiedMono
+  5559  5559 I native  : android_camera.cc:185] [Live DS] Camera start operation timeout set to 4000 ms.
+  5559  5559 I native  : android_camera.cc:2061] [Live DS] Initializing camera manager.
+  5559  5559 I native  : android_camera.cc:2098] [Live DS] Camera manager initialized successfully with 1 cameras.
+  5559  5559 W native  : device_profile_utils.cc:678] Camera specified in device profile is not available: "1"; removing from profile and extrinsics.
+  5559  5559 I native  : session_create_implementation_shared.cc:2709] ARCore Feature Additional Cameras and FOV enabled
+  5559  5559 I native  : android_camera.cc:837] [Live DS] [Camera=0; State=CLOSED] Reset cleanly got to CLOSED state.
+  5559  5559 I native  : session_create_implementation_shared.cc:2900] Persistent online recalibration is enabled by Phenotype.
+  5559  5559 I native  : online_calibration_manager.cc:96] OnlineCalibrationManager: Could not open /data/user/0/com.ab0x.spatial/cache/arcore-online-recalibration for reading.
+  5559  5559 I native  : session_create_implementation_shared.cc:1354] semantic_segmentation enabled
+  5559  5559 I native  : session_create_implementation_shared.cc:1509] ARCore feature image_single_close_after_native_handoff is: false
+  5559  5559 I native  : session_create_implementation_shared.cc:1665] ARCore feature image_prevent_callback_during_stop is: = false
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Accelerometer, type: 1
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope, type: 4
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor, type: 2
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Orientation sensor, type: 3
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Ambient Temperature sensor, type: 13
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Proximity sensor, type: 8
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Light sensor, type: 5
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Pressure sensor, type: 6
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Humidity sensor, type: 12
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope (uncalibrated), type: 16
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Accelerometer Uncalibrated, type: 35
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Game Rotation Vector Sensor, type: 15
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: GeoMag Rotation Vector Sensor, type: 20
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Gravity Sensor, type: 9
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Linear Acceleration Sensor, type: 10
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Rotation Vector Sensor, type: 11
+  5559  5559 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Orientation Sensor, type: 3
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Gyroscope of type 4 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:304] [Live DS] Using calibrated gyroscope:Goldfish 3-axis Gyroscope as the preferred gyroscope.
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Accelerometer Uncalibrated of type 35 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:332] [Live DS] Using uncalibrated accelerometer:Goldfish 3-axis Accelerometer Uncalibrated as the preferred accelerometer.
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor (uncalibrated) of type 14 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:378] [Live DS] Uncalibrated magnetometer available.
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor of type 2 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:386] [Live DS] Calibrated magnetometer available.
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Light sensor of type 5 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_LIGHT
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Pressure sensor of type 6 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PRESSURE
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Proximity sensor of type 8 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PROXIMITY
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Gravity Sensor of type 9 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GRAVITY
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Rotation Vector Sensor of type 11 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_ROTATION_VECTOR
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Game Rotation Vector Sensor of type 15 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GAME_ROTATION_VECTOR
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor GeoMag Rotation Vector Sensor of type 20 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GEOMAGNETIC_ROTATION_VECTOR
+  5559  5559 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_STEP_DETECTOR
+  5559  5559 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_HINGE_ANGLE
+  5559  5559 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Ambient Temperature sensor of type 13 as preferred sensor.
+  5559  5559 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_AMBIENT_TEMPERATURE
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Accelerometer, type: 1, handle: 0, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope, type: 4, handle: 1, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor, type: 2, handle: 2, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Orientation sensor, type: 3, handle: 3, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Ambient Temperature sensor, type: 13, handle: 4, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Proximity sensor, type: 8, handle: 5, isWakeUp: true
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Light sensor, type: 5, handle: 6, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Pressure sensor, type: 6, handle: 7, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Humidity sensor, type: 12, handle: 8, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14, handle: 9, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope (uncalibrated), type: 16, handle: 10, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Accelerometer Uncalibrated, type: 35, handle: 17, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Game Rotation Vector Sensor, type: 15, handle: 1600610674, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: GeoMag Rotation Vector Sensor, type: 20, handle: 1600611695, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Gravity Sensor, type: 9, handle: 1600615030, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Linear Acceleration Sensor, type: 10, handle: 1600940398, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Rotation Vector Sensor, type: 11, handle: 1601335158, isWakeUp: false
+  5559  5559 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Orientation Sensor, type: 3, handle: 1601794162, isWakeUp: false
+  5559  5559 I native  : sensor_ndk_wrapper.cc:311] [XR Sensors] RegisterForDeathNotification called
+  5559  5559 I native  : android_platform_checks.cc:206] IsZeroRotationLandscape = false
+  5559  5559 I native  : app_version_util.cc:51] Package name: com.google.ar.core App version: 1.58.263130293
+  5559  5559 I native  : logger.h:29] DataSourceMetrics: CamerasInit: 816ns
+  5559  5559 I native  : session_create_implementation_shared.cc:1796] CPU Image enable frame delay to compensate delay: true
+  5559  5559 I native  : deep_io.cc:106] Load deepIO config: deepio_v5_pb.uncompressed
+  5559  5559 I native  : deep_io.cc:118] Load TFLite model: deepio_v5_tflite.uncompressed
+  5559  5559 I native  : session_create_implementation_shared.cc:1023] DeepIO release instantiated successfully.
+  5559  5559 I native  : inertial_estimator.cc:102] DeepIO model id: 5
+  5559  5559 W native  : motion_tracking_calibration_config.cc:513] Using default camera pinhole intrinsic covariance for camera stream id: {0;0}
+  5559  5559 I native  : feature_matcher_and_filter.cc:328] Enabled the robustification to large-sized and fast-moving objects on this mono-camera device.
+  5559  5559 I native  : visual_inertial_wls.cc:284] [M] Initializing VisualInertialWLS with viwls_config_.enable_loop_closure: true
+  5559  5559 I native  : visual_inertial_wls.cc:288] [M] Initializing VisualInertialWLS with viwls_config_.run_pgo_before_bundle_adjustment: false
+  5559  5559 I native  : pose_confidence_estimator.cc:231] Pose confidence model loaded successfully
+  5559  5559 I native  : bundle_adjustment_initializer.cc:121] [SSBA Initialization] SSBA initialization uses imu preintegration error with shared bias term.
+  5559  5559 I native  : bundle_adjustment_initializer.cc:123] [SSBA Initialization] SSBA initialization uses Ceres and uses double as Scalar.
+  5559  5559 I native  : outlier_detector.h:31] [Travel] OutlierDetector initialized with: Dim=3, alpha=1e-12, threshold=58.9198
+  5559  5559 I native  : fused_pose_provider.cc:144] FusedPoseProvider config.max_alignment_transforms: 4 config.reset_world_if_no_vio: true config.reset_world_for_recovery_from_inertial_fallback: true
+  5559  5559 I native  : motion_tracking_context.cc:1290] VPS data synchronizer is successfully initialized.
+  5559  5559 I native  : motion_tracking_context.cc:4868] MTC Enable CPU landmark triangulation
+  5559  5559 I native  : asset_manager_util.cc:65] Created global reference to asset manager.
+  5559  5559 I native  : session_create_implementation_shared.cc:1821] Normal detector created.
+  5559  5559 I native  : planar_target_tracking_manager.h:120] Config of PlanarTargetTrackingManager:
+  5559  5559 I native  : -pose_refinement_with_detection_interval_ns: 0
+  5559  5559 I native  : -min_interval_between_detections_ns: 500000000
+  5559  5559 I native  : -filter_parallax: false
+  5559  5559 I native  : -filter_result: true
+  5559  5559 I native  : -multiple_targets: true
+  5559  5559 I native  : -mini_detection: true
+  5559  5559 I native  : -tracking_mode: 1
+  5559  5559 I native  : planar_target_tracking_manager.h:131] -camera_stream_id: {0;0}
+  5559  5559 I native  : session_create_implementation.cc:464] ARCore feature image_prevent_callback_during_stop 2 is: = false
+  5559  5559 I native  : camera_config_manager.cc:726] UpdateBugFixes on CameraConfigManager is unimplemented!
+  5559  5559 I third_party/arcore/ar/core/android/sdk/arimage_jni.cc: Loading AImage symbols
+  5559  5559 I native  : session.cc:649] New session config:
+  5559  5559 I native  : ArConfig
+  5559  5559 I native  :  augmented_face_mode:           AR_AUGMENTED_FACE_MODE_DISABLED
+  5559  5559 I native  :  augmented_image_database:      <null>
+  5559  5559 I native  :  cloud_anchor_mode:             AR_CLOUD_ANCHOR_MODE_DISABLED
+  5559  5559 I native  :  depth_mode:                    AR_DEPTH_MODE_DISABLED
+  5559  5559 I native  :  semantic_mode:                AR_SEMANTIC_MODE_DISABLED
+  5559  5559 I native  :  focus_mode:                    AR_FOCUS_MODE_AUTO
+  5559  5559 I native  :  exposure_mode:                 AR_EXPOSURE_MODE_AUTO
+  5559  5559 I native  :  white_balance_mode:            AR_WHITE_BALANCE_MODE_AUTO
+  5559  5559 I native  :  geospatial_mode:               AR_GEOSPATIAL_MODE_DISABLED
+  5559  5559 I native  :  instant_placement_mode:        AR_INSTANT_PLACEMENT_MODE_DISABLED
+  5559  5559 I native  :  light_estimation_mode:         AR_LIGHT_ESTIMATION_MODE_DISABLED
+  5559  5559 I native  :  plane_finding_mode:            AR_PLANE_FINDING_MODE_HORIZONTAL_AND_VERTICAL
+  5559  5559 I native  :  update_mode:                   AR_UPDATE_MODE_LATEST_CAMERA_IMAGE
+  5559  5559 I native  : session.cc:642] Session::CheckAndWriteCurrentConfig returning OK.
+  5559  5559 I native  : session.cc:1339] Entering Session::Resume.
+  5559  5559 I native  : session.cc:3713] Update Frame Delay to 0 frames.
+  5559  5654 I native  : standard_event_provider.cc:61] ALooper_pollOnce starting with timeout: -1
+  5559  5559 I native  : android_sensors.cc:600] [Live DS] ReconfigureAfterDynamicSensorsUpdate called
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Game Rotation Vector Sensor [type 15, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Accelerometer Uncalibrated [type 1, ordinal 0] en=true, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:205] [Live DS] ShouldEnableDirectBuffer returns: false for sensor: Goldfish 3-axis Accelerometer Uncalibrated, is_direct_buffer_supported: true, use_direct_buffer: false, desired_report_delay: 5ms, min_de
+  5559  5559 I native  : standard_event_provider.cc:174] AddSensor: sensor=Goldfish 3-axis Accelerometer Uncalibrated, ordinal=0, enabled=false, param_changed=true, desired_period=5000 us
+  5559  5559 I native  : sensor_ndk_wrapper.cc:143] [XR Sensors] EnableSensor called for: Goldfish 3-axis Accelerometer Uncalibrated
+  5559  5559 I native  : standard_event_provider.cc:287] [Live DS] SetPollTimeout called with timeout: 5ms
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Gravity Sensor [type 9, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Pressure sensor [type 6, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Magnetic field sensor (uncalibrated) [type 14, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Gyroscope [type 16, ordinal 0] en=true, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:205] [Live DS] ShouldEnableDirectBuffer returns: false for sensor: Goldfish 3-axis Gyroscope, is_direct_buffer_supported: true, use_direct_buffer: false, desired_report_delay: 5ms, min_delay: 10ms, highes
+  5559  5559 I native  : standard_event_provider.cc:174] AddSensor: sensor=Goldfish 3-axis Gyroscope, ordinal=0, enabled=false, param_changed=true, desired_period=5000 us
+  5559  5559 I native  : sensor_ndk_wrapper.cc:143] [XR Sensors] EnableSensor called for: Goldfish 3-axis Gyroscope
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Ambient Temperature sensor [type 13, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Proximity sensor [type 8, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Light sensor [type 5, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Rotation Vector Sensor [type 11, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Magnetic field sensor [type 2, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5559  5559 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: GeoMag Rotation Vector Sensor [type 20, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5559  5559 I native  : logger.h:29] DataSourceMetrics: kStartImageSubSystem: 4.786179ms
+  5559  5559 I native  : session.cc:1527] Session::ResumeWithAnalytics returning OK.
+  5559  5654 I native  : pose_manager.cc:461] First IMU measurement processed, timestamp: 104210983509 is_tracking: false
+  5559  5654 I native  : input_synchronizer.cc:92] [InputSynchronizer] Received first IMU sample at timestamp: 104215983509
+  5559  5652 I native  : logger.h:29] DataSourceMetrics: kFirstGlCallback: 1.090329233s
+  5559  5679 I native  : timebase_helpers.cc:184] Timebase offset initialized to 0
+  5559  5679 I native  : logger.h:29] DataSourceMetrics: kFirstImageCallback: 1.106896576s
+  5559  5637 W native  : critical_event_logging.cc:312]                    [CELog Instant] [FEATURE_DSP_RANSAC_INLIER_INSUFFICIENT] [1798150409_460891] Feature RANSAC inlier is less than threshold (0/20).
+  5559  5637 I native  : input_synchronizer.cc:38] [InputSynchronizer] Received first frame sample at timestamp: 105089983509
+  5559  5631 E native  : critical_event_logging.cc:312]                    [CELog Instant] [VIO_OUTPUT_NOT_TRACKING] [1798150409_461110] VIO Tracking state is not tracking.
+  5559  5626 I native  : pose_manager.cc:526] [PoseManager] First VIO state received after device loading. TrackingSource: Inertial TrackingState: NotTracking
+  5559  5637 E native  : jni_helper.cc:110] Attempt to get JNIEnv* on thread not attached to JVM
+  5559  5631 W native  : vio_initializer.cc:645] [VioInitializer] Dropped initialization window due to skip in data. Frame gap:1419ms > 400ms
+  5559  5688 W native  : view_manager_utils.cc:133] Display geometry has an invalid width: 0
+  5559  5679 I native  : camera_timestamp_corrector.cc:276] IMU-camera rough initial offset for camera 0 initialized to 108153116969
+  5559  5654 E native  : android_data_source.cc:734] [Live DS] Callback list for SENSOR_TYPE_GYROSCOPE_UNCALIBRATED at ordinal 0 not found.
+  5809  5809 I third_party/arcore/ar/core/android/sdk/session_create.cc: Entering ArSession_createWithFeaturesAndTrace
+  5809  5809 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: SDK build name: 1.47
+  5809  5809 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: APK version code: 263130293
+  5809  5809 I third_party/arcore/ar/core/android/sdk/session_create.cc: Dynamite load ok.
+  5809  5809 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Attempting to load native library arcore_c from package com.google.ar.core
+  5809  5809 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Dynamite::LoadNativeRemoteLibrary handle=1232945607593328937
+  5809  5809 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore SDK: dynamite number_of_symbols_loaded=317
+  5809  5809 I native  : session_create_implementation.cc:273] Entering createImplementationWithFeaturesAndSettings. ARCore SDK version: [1.47.242590000].
+  5809  5809 I native  : session_create_implementation.cc:231] AugmentedRegion downsample mode from Phenotype: false
+  5809  5841 V third_party/redwood/infrastructure/jni_common/jni_helper.cc: JniHelper: attached thread (Called from line 371).
+  4267  4302 W native  : helpers.cc:4698] Defaulting to persistent calibration file.
+  4267  4302 W native  : helpers.cc:4675] Property calibration_cad is not defined.
+  5809  5809 I native  : session_create_implementation_shared.cc:2623] Settings.camera_stack_option is not specified
+  5809  5809 I native  : session_create_implementation_shared.cc:2696] Datasource will be created with camera_stack_option = kUnifiedMono
+  5809  5809 I native  : android_camera.cc:185] [Live DS] Camera start operation timeout set to 4000 ms.
+  5809  5809 I native  : android_camera.cc:2061] [Live DS] Initializing camera manager.
+  5809  5809 I native  : android_camera.cc:2098] [Live DS] Camera manager initialized successfully with 1 cameras.
+  5809  5809 W native  : device_profile_utils.cc:678] Camera specified in device profile is not available: "1"; removing from profile and extrinsics.
+  5809  5809 I native  : session_create_implementation_shared.cc:2709] ARCore Feature Additional Cameras and FOV enabled
+  5809  5809 I native  : android_camera.cc:837] [Live DS] [Camera=0; State=CLOSED] Reset cleanly got to CLOSED state.
+  5809  5809 I native  : session_create_implementation_shared.cc:2900] Persistent online recalibration is enabled by Phenotype.
+  5809  5809 I native  : online_calibration_manager.cc:96] OnlineCalibrationManager: Could not open /data/user/0/com.ab0x.spatial/cache/arcore-online-recalibration for reading.
+  5809  5809 I native  : session_create_implementation_shared.cc:1354] semantic_segmentation enabled
+  5809  5809 I native  : session_create_implementation_shared.cc:1509] ARCore feature image_single_close_after_native_handoff is: false
+  5809  5809 I native  : session_create_implementation_shared.cc:1665] ARCore feature image_prevent_callback_during_stop is: = false
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Accelerometer, type: 1
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope, type: 4
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor, type: 2
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Orientation sensor, type: 3
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Ambient Temperature sensor, type: 13
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Proximity sensor, type: 8
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Light sensor, type: 5
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Pressure sensor, type: 6
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish Humidity sensor, type: 12
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Gyroscope (uncalibrated), type: 16
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Goldfish 3-axis Accelerometer Uncalibrated, type: 35
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Game Rotation Vector Sensor, type: 15
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: GeoMag Rotation Vector Sensor, type: 20
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Gravity Sensor, type: 9
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Linear Acceleration Sensor, type: 10
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Rotation Vector Sensor, type: 11
+  5809  5809 I native  : sensors_provider.cc:68] [Live DS] static sensor with name: Orientation Sensor, type: 3
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Gyroscope of type 4 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:304] [Live DS] Using calibrated gyroscope:Goldfish 3-axis Gyroscope as the preferred gyroscope.
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Accelerometer Uncalibrated of type 35 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:332] [Live DS] Using uncalibrated accelerometer:Goldfish 3-axis Accelerometer Uncalibrated as the preferred accelerometer.
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor (uncalibrated) of type 14 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:378] [Live DS] Uncalibrated magnetometer available.
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish 3-axis Magnetic field sensor of type 2 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:386] [Live DS] Calibrated magnetometer available.
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Light sensor of type 5 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_LIGHT
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Pressure sensor of type 6 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PRESSURE
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Proximity sensor of type 8 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_PROXIMITY
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Gravity Sensor of type 9 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GRAVITY
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Rotation Vector Sensor of type 11 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_ROTATION_VECTOR
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Game Rotation Vector Sensor of type 15 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GAME_ROTATION_VECTOR
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor GeoMag Rotation Vector Sensor of type 20 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_GEOMAGNETIC_ROTATION_VECTOR
+  5809  5809 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_STEP_DETECTOR
+  5809  5809 I native  : sensors_provider.cc:406] [Live DS] Could not find SENSOR_TYPE_HINGE_ANGLE
+  5809  5809 I native  : sensors_provider.cc:122] [Live DS] Using default sensor Goldfish Ambient Temperature sensor of type 13 as preferred sensor.
+  5809  5809 I native  : sensors_provider.cc:402] [Live DS] Using SENSOR_TYPE_AMBIENT_TEMPERATURE
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Accelerometer, type: 1, handle: 0, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope, type: 4, handle: 1, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor, type: 2, handle: 2, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Orientation sensor, type: 3, handle: 3, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Ambient Temperature sensor, type: 13, handle: 4, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Proximity sensor, type: 8, handle: 5, isWakeUp: true
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Light sensor, type: 5, handle: 6, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Pressure sensor, type: 6, handle: 7, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish Humidity sensor, type: 12, handle: 8, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Magnetic field sensor (uncalibrated), type: 14, handle: 9, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Gyroscope (uncalibrated), type: 16, handle: 10, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Goldfish 3-axis Accelerometer Uncalibrated, type: 35, handle: 17, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Game Rotation Vector Sensor, type: 15, handle: 1600610674, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: GeoMag Rotation Vector Sensor, type: 20, handle: 1600611695, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Gravity Sensor, type: 9, handle: 1600615030, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Linear Acceleration Sensor, type: 10, handle: 1600940398, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Rotation Vector Sensor, type: 11, handle: 1601335158, isWakeUp: false
+  5809  5809 I native  : sensors_provider.cc:412] [Live DS] Processing sensor: Orientation Sensor, type: 3, handle: 1601794162, isWakeUp: false
+  5809  5809 I native  : sensor_ndk_wrapper.cc:311] [XR Sensors] RegisterForDeathNotification called
+  5809  5809 I native  : android_platform_checks.cc:206] IsZeroRotationLandscape = false
+  5809  5809 I native  : app_version_util.cc:51] Package name: com.google.ar.core App version: 1.58.263130293
+  5809  5809 I native  : logger.h:29] DataSourceMetrics: CamerasInit: 814ns
+  5809  5809 I native  : session_create_implementation_shared.cc:1796] CPU Image enable frame delay to compensate delay: true
+  5809  5809 I native  : deep_io.cc:106] Load deepIO config: deepio_v5_pb.uncompressed
+  5809  5809 I native  : deep_io.cc:118] Load TFLite model: deepio_v5_tflite.uncompressed
+  5809  5809 I native  : session_create_implementation_shared.cc:1023] DeepIO release instantiated successfully.
+  5809  5809 I native  : inertial_estimator.cc:102] DeepIO model id: 5
+  5809  5809 W native  : motion_tracking_calibration_config.cc:513] Using default camera pinhole intrinsic covariance for camera stream id: {0;0}
+  5809  5809 I native  : feature_matcher_and_filter.cc:328] Enabled the robustification to large-sized and fast-moving objects on this mono-camera device.
+  5809  5809 I native  : visual_inertial_wls.cc:284] [M] Initializing VisualInertialWLS with viwls_config_.enable_loop_closure: true
+  5809  5809 I native  : visual_inertial_wls.cc:288] [M] Initializing VisualInertialWLS with viwls_config_.run_pgo_before_bundle_adjustment: false
+  5809  5809 I native  : pose_confidence_estimator.cc:231] Pose confidence model loaded successfully
+  5809  5809 I native  : bundle_adjustment_initializer.cc:121] [SSBA Initialization] SSBA initialization uses imu preintegration error with shared bias term.
+  5809  5809 I native  : bundle_adjustment_initializer.cc:123] [SSBA Initialization] SSBA initialization uses Ceres and uses double as Scalar.
+  5809  5809 I native  : outlier_detector.h:31] [Travel] OutlierDetector initialized with: Dim=3, alpha=1e-12, threshold=58.9198
+  5809  5809 I native  : fused_pose_provider.cc:144] FusedPoseProvider config.max_alignment_transforms: 4 config.reset_world_if_no_vio: true config.reset_world_for_recovery_from_inertial_fallback: true
+  5809  5809 I native  : motion_tracking_context.cc:1290] VPS data synchronizer is successfully initialized.
+  5809  5809 I native  : motion_tracking_context.cc:4868] MTC Enable CPU landmark triangulation
+  5809  5809 I native  : asset_manager_util.cc:65] Created global reference to asset manager.
+  5809  5809 I native  : session_create_implementation_shared.cc:1821] Normal detector created.
+  5809  5809 I native  : planar_target_tracking_manager.h:120] Config of PlanarTargetTrackingManager:
+  5809  5809 I native  : -pose_refinement_with_detection_interval_ns: 0
+  5809  5809 I native  : -min_interval_between_detections_ns: 500000000
+  5809  5809 I native  : -filter_parallax: false
+  5809  5809 I native  : -filter_result: true
+  5809  5809 I native  : -multiple_targets: true
+  5809  5809 I native  : -mini_detection: true
+  5809  5809 I native  : -tracking_mode: 1
+  5809  5809 I native  : planar_target_tracking_manager.h:131] -camera_stream_id: {0;0}
+  5809  5809 I native  : session_create_implementation.cc:464] ARCore feature image_prevent_callback_during_stop 2 is: = false
+  5809  5809 I third_party/arcore/ar/core/android/sdk/arimage_jni.cc: Loading AImage symbols
+  5809  5809 I native  : session.cc:649] New session config:
+  5809  5809 I native  : ArConfig
+  5809  5809 I native  :  augmented_face_mode:           AR_AUGMENTED_FACE_MODE_DISABLED
+  5809  5809 I native  :  augmented_image_database:      <null>
+  5809  5809 I native  :  cloud_anchor_mode:             AR_CLOUD_ANCHOR_MODE_DISABLED
+  5809  5809 I native  :  depth_mode:                    AR_DEPTH_MODE_DISABLED
+  5809  5809 I native  :  semantic_mode:                AR_SEMANTIC_MODE_DISABLED
+  5809  5809 I native  :  focus_mode:                    AR_FOCUS_MODE_FIXED
+  5809  5809 I native  :  exposure_mode:                 AR_EXPOSURE_MODE_AUTO
+  5809  5809 I native  :  white_balance_mode:            AR_WHITE_BALANCE_MODE_AUTO
+  5809  5809 I native  :  geospatial_mode:               AR_GEOSPATIAL_MODE_DISABLED
+  5809  5809 I native  :  instant_placement_mode:        AR_INSTANT_PLACEMENT_MODE_DISABLED
+  5809  5809 I native  :  light_estimation_mode:         AR_LIGHT_ESTIMATION_MODE_DISABLED
+  5809  5809 I native  :  plane_finding_mode:            AR_PLANE_FINDING_MODE_HORIZONTAL_AND_VERTICAL
+  5809  5809 I native  :  update_mode:                   AR_UPDATE_MODE_LATEST_CAMERA_IMAGE
+  5809  5809 I native  : session.cc:642] Session::CheckAndWriteCurrentConfig returning OK.
+  5809  5809 I native  : android_sensors.cc:600] [Live DS] ReconfigureAfterDynamicSensorsUpdate called
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Game Rotation Vector Sensor [type 15, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Accelerometer Uncalibrated [type 1, ordinal 0] en=true, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:205] [Live DS] ShouldEnableDirectBuffer returns: false for sensor: Goldfish 3-axis Accelerometer Uncalibrated, is_direct_buffer_supported: true, use_direct_buffer: false, desired_report_delay: 5ms, min_de
+  5809  5886 I native  : standard_event_provider.cc:61] ALooper_pollOnce starting with timeout: -1
+  5809  5809 I native  : standard_event_provider.cc:174] AddSensor: sensor=Goldfish 3-axis Accelerometer Uncalibrated, ordinal=0, enabled=false, param_changed=true, desired_period=5000 us
+  5809  5809 I native  : sensor_ndk_wrapper.cc:143] [XR Sensors] EnableSensor called for: Goldfish 3-axis Accelerometer Uncalibrated
+  5809  5809 I native  : standard_event_provider.cc:287] [Live DS] SetPollTimeout called with timeout: 5ms
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Gravity Sensor [type 9, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Pressure sensor [type 6, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Magnetic field sensor (uncalibrated) [type 14, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Gyroscope [type 16, ordinal 0] en=true, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:205] [Live DS] ShouldEnableDirectBuffer returns: false for sensor: Goldfish 3-axis Gyroscope, is_direct_buffer_supported: true, use_direct_buffer: false, desired_report_delay: 5ms, min_delay: 10ms, highes
+  5809  5809 I native  : standard_event_provider.cc:174] AddSensor: sensor=Goldfish 3-axis Gyroscope, ordinal=0, enabled=false, param_changed=true, desired_period=5000 us
+  5809  5809 I native  : sensor_ndk_wrapper.cc:143] [XR Sensors] EnableSensor called for: Goldfish 3-axis Gyroscope
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Ambient Temperature sensor [type 13, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Proximity sensor [type 8, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish Light sensor [type 5, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Rotation Vector Sensor [type 11, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Magnetic field sensor [type 2, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=2, map_entries=0
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: GeoMag Rotation Vector Sensor [type 20, ordinal 0] en=false, period= 5000 us, override_found=false, types_checked=1, map_entries=0
+  5809  5809 I native  : logger.h:29] DataSourceMetrics: kStartImageSubSystem: 3.530887ms
+  5809  5886 I native  : pose_manager.cc:461] First IMU measurement processed, timestamp: 117569567466 is_tracking: false
+  5809  5886 I native  : input_synchronizer.cc:92] [InputSynchronizer] Received first IMU sample at timestamp: 117574567466
+  5809  5884 I native  : logger.h:29] DataSourceMetrics: kFirstGlCallback: 923.963888ms
+  5809  5908 I native  : timebase_helpers.cc:184] Timebase offset initialized to 0
+  5809  5908 I native  : logger.h:29] DataSourceMetrics: kFirstImageCallback: 1.110755261s
+  5809  5868 W native  : critical_event_logging.cc:312]                    [CELog Instant] [FEATURE_DSP_RANSAC_INLIER_INSUFFICIENT] [1798150422_816213] Feature RANSAC inlier is less than threshold (0/20).
+  5809  5868 I native  : input_synchronizer.cc:38] [InputSynchronizer] Received first frame sample at timestamp: 118458567466
+  5809  5862 E native  : critical_event_logging.cc:312]                    [CELog Instant] [VIO_OUTPUT_NOT_TRACKING] [1798150422_816587] VIO Tracking state is not tracking.
+  5809  5857 I native  : pose_manager.cc:526] [PoseManager] First VIO state received after device loading. TrackingSource: Inertial TrackingState: NotTracking
+  5809  5868 E native  : jni_helper.cc:110] Attempt to get JNIEnv* on thread not attached to JVM
+  5809  5910 W native  : view_manager_utils.cc:133] Display geometry has an invalid width: 0
+  5809  5908 I native  : camera_timestamp_corrector.cc:276] IMU-camera rough initial offset for camera 0 initialized to 120509420549
+  5809  5886 E native  : android_data_source.cc:734] [Live DS] Callback list for SENSOR_TYPE_GYROSCOPE_UNCALIBRATED at ordinal 0 not found.
+  5809  5809 I native  : session.cc:1757] Entering Session::Pause.
+  5809  5809 I native  : plane_manager.cc:981] PopulatePlaneEstimationStatistics  number_of_normal_segmentations: 0, number_of_plane_normal_segment_matches: 0, vertical_planes_boundary_area: 0, vertical_planes_ml_boundary_growth: 0, number_of_vertical_planes: 
+  5809  5809 I native  : 
+  5809  5809 I native  : online_calibration_manager.cc:169] OnlineCalibrationManager: Discarding the new online recalibration estimates.
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Accelerometer Uncalibrated [type 1, ordinal 0] en=false, period= 0 us, override_found=false, types_checked=2, map_entries=0
+  5809  5809 I native  : sensor_ndk_wrapper.cc:148] [XR Sensors] DisableSensor called for: Goldfish 3-axis Accelerometer Uncalibrated
+  5809  5809 I native  : android_sensor_event_source.cc:107] [Live DS] AndroidSensorEventSourceConfig: Goldfish 3-axis Gyroscope [type 16, ordinal 0] en=false, period= 0 us, override_found=false, types_checked=2, map_entries=0
+  5809  5809 I native  : sensor_ndk_wrapper.cc:148] [XR Sensors] DisableSensor called for: Goldfish 3-axis Gyroscope
+  5809  5809 I native  : standard_event_provider.cc:287] [Live DS] SetPollTimeout called with timeout: inf
+  5809  5809 I native  : logger.h:29] DataSourceMetrics: kStopImageSubSystem: 237.112295ms
+  5809  5809 E native  : scheduler.cc:281] INTERNAL: RET_CHECK failure (third_party/mediapipe/framework/scheduler.cc:281) state_ != STATE_NOT_STARTED (0 vs. 0) 
+  5809  5809 E native  : Stack trace:
+  5809  5809 E native  : normal_detector_cpu.cc:236] Error graph_->WaitUntilIdle():INTERNAL: RET_CHECK failure (third_party/mediapipe/framework/scheduler.cc:281) state_ != STATE_NOT_STARTED (0 vs. 0) 
+  5809  5809 E native  : === Source Location Trace: ===
+  5809  5809 E native  : third_party/mediapipe/framework/scheduler.cc:281
+  5809  5809 E native  : third_party/mediapipe/framework/calculator_graph.cc:942
+  5809  5809 E native  : scheduler.cc:281] INTERNAL: RET_CHECK failure (third_party/mediapipe/framework/scheduler.cc:281) state_ != STATE_NOT_STARTED (0 vs. 0) 
+  5809  5809 E native  : Stack trace:
+  5809  5809 E native  : normal_detector_cpu.cc:236] Error graph_->WaitUntilIdle():INTERNAL: RET_CHECK failure (third_party/mediapipe/framework/scheduler.cc:281) state_ != STATE_NOT_STARTED (0 vs. 0) 
+  5809  5809 E native  : === Source Location Trace: ===
+  5809  5809 E native  : third_party/mediapipe/framework/scheduler.cc:281

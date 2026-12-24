@@ -1,0 +1,27 @@
+add-on: https://github.com/google-ar/arcore-android-sdk/releases/download/1.58.0/Google_Play_Services_for_AR_1.58.0_x86_for_emulator.apk
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Number of camera devices: 1
+    Device 0 maps to "0"
+Reset_position
+Track_horizontal_plane
+Track_vertical_plane
+Walk_to_image_room
+OK
+KO: Already started
+total 512
+-rwxrwx--- 1 u0_a170 media_rw   3884 2026-12-24 22:15 Drawing_24_Dec_22.14.csv
+-rwxrwx--- 1 u0_a170 media_rw   7375 2026-12-24 22:15 Drawing_24_Dec_22.14.dxf
+-rwxrwx--- 1 u0_a170 media_rw  60052 2026-12-24 22:15 Drawing_24_Dec_22.14.glb
+-rwxrwx--- 1 u0_a170 media_rw  65329 2026-12-24 22:15 Drawing_24_Dec_22.14.obj
+-rwxrwx--- 1 u0_a170 media_rw   1635 2026-12-24 22:15 Drawing_24_Dec_22.14.ply
+-rwxrwx--- 1 u0_a170 media_rw 213682 2026-12-24 22:15 Drawing_24_Dec_22.14.png
+-rwxrwx--- 1 u0_a170 media_rw 123084 2026-12-24 22:14 Drawing_24_Dec_22.14.stl
+-rwxrwx--- 1 u0_a170 media_rw   2682 2026-12-24 22:15 Drawing_24_Dec_22.14.svg
+/sdcard/Download/Spatial Exploration/./: 8 files pulled, 0 skipped. 20.7 MB/s (477723 bytes in 0.022s)
+      1 processor	: 1
+      1 processor	: 2
+      1 processor	: 3
+6486
